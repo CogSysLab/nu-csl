@@ -72,7 +72,7 @@ hero_image: /assets/img/header/teambackground.webp
 {% endfor %} {%- assign phd_alumni = site.data.alumni.phd | sort: 'year' | reverse -%} {%- assign postdoc_alumni = site.data.alumni.postdoc -%} {%-
 assign ms_alumni = site.data.alumni.ms | sort: 'year' | reverse -%}
 
-<section class="team-group" id="alumni">
+<section class="team-group" id="alumni" data-filter-section>
   <h2>PhD Alumni <span class="count">{{ phd_alumni.size }}</span></h2>
   <p class="muted" style="margin-top: -8px">
     Doctoral graduates advised by Prof. Erdoğmuş at Northeastern University and Oregon Health &amp; Science University, with their dissertations and
@@ -85,8 +85,8 @@ assign ms_alumni = site.data.alumni.ms | sort: 'year' | reverse -%}
       class="search-input"
       type="search"
       placeholder="Search alumni by name, topic, year or employer…"
-      data-filter="#alumni-list"
-      data-filter-items=".alumni-row"
+      data-filter="#alumni-list, #postdoc-list, #ms-alumni-list"
+      data-filter-items=".alumni-row, li"
       data-filter-empty="#alumni-empty"
       autocomplete="off"
     />
@@ -95,17 +95,17 @@ assign ms_alumni = site.data.alumni.ms | sort: 'year' | reverse -%}
   <p class="empty-state" id="alumni-empty" hidden>No alumni match your search.</p>
 </section>
 
-<section class="team-group" id="postdoc-alumni">
+<section class="team-group" id="postdoc-alumni" data-filter-section>
   <h2>Former Postdocs &amp; Research Scientists <span class="count">{{ postdoc_alumni.size }}</span></h2>
-  <div class="alumni-table">{% for a in postdoc_alumni %}{% include alumni_row.liquid a=a label='Postdoc' %}{% endfor %}</div>
+  <div class="alumni-table" id="postdoc-list">{% for a in postdoc_alumni %}{% include alumni_row.liquid a=a label='Postdoc' %}{% endfor %}</div>
 </section>
 
-<section class="team-group" id="ms-alumni">
+<section class="team-group" id="ms-alumni" data-filter-section>
   <details class="card" style="padding: 4px 20px">
     <summary style="cursor: pointer; padding: 14px 0; font-weight: 700; font-size: 1.1rem">
       Master's thesis &amp; project alumni ({{ ms_alumni.size }})
     </summary>
-    <ul class="ms-list">
+    <ul class="ms-list" id="ms-alumni-list">
       {% for a in ms_alumni %}
       <li>
         <b>{{ a.name }}</b>{% if a.year %} <span class="muted">· {{ a.year }}</span>{% endif %}{% if a.thesis %}<br /><span class="thesis"
@@ -140,8 +140,8 @@ assign g_list = site.data.alumni[g_key] -%} {% if g_list.size > 0 %}
     <p class="card-text">
       We are always interested in motivated students and postdocs with backgrounds in signal processing, machine learning, neuroscience or controls.
       Prospective PhD students should apply to the
-      <a href="https://ece.northeastern.edu/academics/graduate/">Northeastern ECE graduate program</a> and mention the Cognitive Systems Lab in their
-      statement.
+      <a href="https://ece.northeastern.edu/academics/graduate-studies/">Northeastern ECE graduate program</a> and mention the Cognitive Systems Lab
+      in their statement.
     </p>
   </div>
 </section>

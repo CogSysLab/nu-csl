@@ -101,23 +101,44 @@
   });
 
   // ---- Generic list filter: <input data-filter="#list" data-filter-items=".repo">
+  // data-filter may name several lists ("#a, #b"); matches inside a closed <details> open it.
+  function fold(s) {
+    s = s.toLowerCase();
+    return s.normalize ? s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i") : s;
+  }
   doc.querySelectorAll("input[data-filter]").forEach(function (input) {
-    var list = doc.querySelector(input.getAttribute("data-filter"));
-    if (!list) return;
+    var lists = Array.prototype.slice.call(doc.querySelectorAll(input.getAttribute("data-filter")));
+    if (!lists.length) return;
     var sel = input.getAttribute("data-filter-items") || "[data-search]";
     var empty = doc.querySelector(input.getAttribute("data-filter-empty") || "#__none");
-    var items = Array.prototype.slice.call(list.querySelectorAll(sel));
-    input.addEventListener("input", function () {
-      var q = input.value.trim().toLowerCase();
+    var items = [];
+    lists.forEach(function (list) {
+      list.querySelectorAll(sel).forEach(function (it) {
+        items.push({ el: it, hay: fold(it.getAttribute("data-search") || it.textContent), list: list });
+      });
+    });
+    function run() {
+      var q = fold(input.value.trim());
       var shown = 0;
+      var perList = new Map();
       items.forEach(function (it) {
-        var hay = (it.getAttribute("data-search") || it.textContent).toLowerCase();
-        var ok = !q || hay.indexOf(q) !== -1;
-        it.hidden = !ok;
-        if (ok) shown++;
+        var ok = !q || it.hay.indexOf(q) !== -1;
+        it.el.hidden = !ok;
+        if (ok) {
+          shown++;
+          perList.set(it.list, (perList.get(it.list) || 0) + 1);
+        }
+      });
+      lists.forEach(function (list) {
+        var section = list.closest("[data-filter-section]");
+        if (section) section.hidden = !!q && !perList.get(list);
+        var det = list.closest("details");
+        if (det && q && perList.get(list)) det.open = true;
       });
       if (empty) empty.hidden = shown !== 0;
-    });
+    }
+    input.addEventListener("input", run);
+    if (input.value) run();
   });
 
   // ---- Chip filters: <div class="filters" data-filter-group="#grid"><button data-value="active">

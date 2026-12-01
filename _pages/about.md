@@ -29,7 +29,7 @@ areas:
 
 affiliations:
   - name: SPIRAL Center
-    url: https://spiral.ece.northeastern.edu/
+    url: https://spiral.sites.northeastern.edu/
     text: Signal processing, imaging, reasoning and learning at Northeastern.
   - name: PEN Cluster
     text: Psychologists, engineers and neuroscientists studying the brain, nervous system and body.

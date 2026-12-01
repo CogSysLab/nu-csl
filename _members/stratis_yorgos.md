@@ -16,7 +16,7 @@ profile:
   image: profile_pictures/yorgoss.jpeg
   role: Associate Research Scientist
   email: g.stratis@northeastern.edu
-  github: https://github.com/stratisg
+  github: stratisg
   scholar: https://scholar.google.com/citations?user=Xv8ARDIAAAAJ
   address: >
     College of Engineering<br />

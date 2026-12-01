@@ -1,0 +1,52 @@
+---
+layout: page
+title: Projects
+permalink: /projects/
+nav: true
+nav_order: 3
+description: Funded research projects of the Northeastern University Cognitive Systems Lab.
+hero_eyebrow: Research
+hero_title: Research Projects
+hero_text: Sponsored, multi-institution projects that bring our methods in machine learning, signal processing and inference to medicine, neuroscience and assistive technology.
+hero_image: /assets/img/header/projectbackground.webp
+---
+
+{%- assign projects = site.projects | where_exp: 'p', 'p.hidden != true' | sort: 'importance' -%}
+{%- assign active_count = projects | where: 'status', 'active' | size -%}
+{%- assign done_count = projects | where: 'status', 'completed' | size -%}
+
+<section class="section" style="padding-top:28px">
+  <div class="filters" role="group" aria-label="Filter projects" data-filter-group="#project-grid">
+    <button type="button" data-value="all" aria-pressed="true">All ({{ projects.size }})</button>
+    {% if active_count > 0 %}<button type="button" data-value="active" aria-pressed="false">Active ({{ active_count }})</button>{% endif %}
+    {% if done_count > 0 %}<button type="button" data-value="completed" aria-pressed="false">Completed ({{ done_count }})</button>{% endif %}
+  </div>
+
+  <div class="grid grid-3" id="project-grid">
+    {% for project in projects %}
+      {% if project.redirect %}{% assign purl = project.redirect %}{% else %}{% assign purl = project.url | relative_url %}{% endif %}
+      <a class="card project-card" href="{{ purl }}" data-status="{{ project.status | default: 'active' }}">
+        {% if project.img %}
+          {% assign pimg = project.img | split: '.' | first %}
+          <div class="card-media{% if project.img_contain %} contain{% endif %}">
+            <img src="{{ pimg | append: '-720.webp' | relative_url }}" alt="" width="720" height="405" loading="lazy" decoding="async">
+          </div>
+        {% else %}
+          <div class="card-media placeholder" aria-hidden="true">{% include icon.liquid name=project.icon %}</div>
+        {% endif %}
+        <div class="card-body">
+          <div class="project-meta">
+            {% if project.status == 'completed' %}<span class="chip">Completed</span>{% else %}<span class="chip chip-green">Active</span>{% endif %}
+            {% if project.sponsor %}<span class="chip chip-red">{{ project.sponsor }}</span>{% endif %}
+          </div>
+          <h2 class="card-title">{{ project.title }}</h2>
+          <p class="card-text clamp-4">{{ project.summary | default: project.description }}</p>
+          <div class="card-foot">
+            {% if project.years %}<span>{% include icon.liquid name="clock" %} {{ project.years }}</span>{% endif %}
+            <span style="margin-left:auto;color:var(--red);font-weight:650">{% if project.redirect %}Visit site {% include icon.liquid name="external" %}{% else %}Learn more {% include icon.liquid name="arrow-right" %}{% endif %}</span>
+          </div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>

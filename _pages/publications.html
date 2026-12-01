@@ -1,0 +1,30 @@
+---
+layout: page
+permalink: /publications/
+title: Publications
+nav: true
+nav_order: 4
+description: Publications of the Northeastern University Cognitive Systems Lab, in reverse chronological order.
+hero_eyebrow: Research output
+hero_title: Publications
+hero_text: Journal articles, conference papers and preprints from the lab. For the complete record, see Prof. Erdoğmuş's Google Scholar profile.
+hero_image: /assets/img/header/writingbackground.webp
+bib_search: true
+---
+
+<div class="section" style="padding-top:28px">
+  <div class="toolbar" style="margin-bottom:0">
+    <div class="pub-toolbar" style="flex:1 1 320px">
+      <label for="bibsearch" class="sr-only">Filter publications</label>
+      <input type="search" id="bibsearch" spellcheck="false" autocomplete="off" placeholder="Filter by title, author, venue or year…">
+    </div>
+    <a class="btn btn-outline" href="https://scholar.google.com/citations?user={{ site.scholar_userid | split: '&' | first }}">{% include icon.liquid name="scholar" %} Google Scholar</a>
+  </div>
+
+  <div class="publications">
+    <h2>Preprints &amp; under review</h2>
+    {% bibliography -f papers -q @*[status=under review]* %}
+    <h2>Published</h2>
+    {% bibliography -f papers -q @*[status=published]* %}
+  </div>
+</div>

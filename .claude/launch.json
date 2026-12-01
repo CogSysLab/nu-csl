@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "csl-site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-I", "C:/Users/lpott/AppData/Local/Temp/claude/7eea6afaf5220094/fbe3ce53-2786-40b5-913c-f4000650a44c/scratchpad/srv/serve.py", "C:/Users/lpott/OneDrive/Documents/NortheasternUniversity/CSL-NEU/nu-csl/_site"],
+      "port": 4000
+    }
+  ]
+}

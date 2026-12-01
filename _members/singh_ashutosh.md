@@ -1,10 +1,9 @@
 ---
 layout: about
 inline: false
-group: Doctoral Researchers
-group_rank: 4
+group: PhD Students
+group_rank: 3
 team_frontpage: true
-
 title: Ashutosh Singh
 description: Profile of Ashutosh Singh, Doctoral Researcher at the Cognitive Systems Lab
 lastname: Singh

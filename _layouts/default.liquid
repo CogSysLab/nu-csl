@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="{{ site.lang }}">
-  <!-- Head -->
   <head>
     {% if page.redirect %}
       {% if page.redirect == true %}
@@ -14,74 +13,27 @@
     {% endif %}
     {% include head.liquid %}
   </head>
-
-  <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
-    <!-- Header -->
+  <body>
     {% include header.liquid %}
 
-    {% if page['header-background-image'] %}
-      <link rel="preload" as="image" href="{{ page.header-background-image | relative_url }}">
-      <div
-        class="header-background"
-        style="background-image: url('{{ page.header-background-image | relative_url }}');"
-      ></div>
-      <img src="{{ page.header-background-image | relative_url }}" fetchpriority="high" style="display:none;" alt="Header background">
-    {% endif %}
-
-    <!-- Content -->
-    <div class="container mt-5" role="main">
-      {% if page.toc and page.toc.sidebar %}
-        {% if page.toc.sidebar == 'right' %}
-          <div class="row">
-            <!-- main content area -->
-            <div class="col-sm-9">{{ content }}</div>
-            <!-- sidebar, which will move to the top on a small screen -->
-            <div class="col-sm-3">
-              <nav id="toc-sidebar" class="sticky-top"></nav>
-            </div>
-          </div>
-        {% else %}
-          <div class="row">
-            <!-- sidebar, which will move to the top on a small screen -->
-            <div class="col-sm-3">
-              <nav id="toc-sidebar" class="sticky-top"></nav>
-            </div>
-            <!-- main content area -->
-            <div class="col-sm-9">{{ content }}</div>
-          </div>
-        {% endif %}
-      {% else %}
-        {{ content }}
+    <main id="main">
+      {% if page.hero_title or page.hero_image %}
+        {% include page_hero.liquid %}
       {% endif %}
-    </div>
+      {{ content }}
+    </main>
 
-    <!-- Footer -->
     {% include footer.liquid %}
 
-    <!-- JavaScripts -->
-    {% include scripts/jquery.liquid %}
-    {% include scripts/bootstrap.liquid %}
-    {% include scripts/masonry.liquid %}
-    {% include scripts/mermaid.liquid %}
-    {% include scripts/diff2html.liquid %}
-    {% include scripts/leaflet.liquid %}
-    {% include scripts/chartjs.liquid %}
-    {% include scripts/echarts.liquid %}
-    {% include scripts/vega.liquid %}
-    {% include scripts/tikzjax.liquid %}
-    {% include scripts/typograms.liquid %}
-    {% include scripts/misc.liquid %}
-    {% include scripts/badges.liquid %}
-    {% include scripts/mathjax.liquid %}
-    {% include scripts/pseudocode.liquid %}
-    {% include scripts/analytics.liquid %}
-    {% include scripts/progressBar.liquid %}
-    {% include scripts/wechatModal.liquid %}
-    {% include scripts/imageLayouts.liquid %}
-    {% include scripts/jekyll_tabs.liquid %}
-    {% include scripts/back_to_top.liquid %}
-    {% include scripts/search.liquid %}
-    <script src="{{ '/assets/js/theme.js' | relative_url | bust_file_cache }}" defer></script>
+    <script src="{{ '/assets/js/site.js' | relative_url | bust_file_cache }}" defer></script>
+    {% if page.math or page.layout == 'distill' %}
+      {% include scripts/mathjax.liquid %}
+    {% endif %}
+    {% if page.bib_search %}
+      <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
+    {% endif %}
+    {% if site.google_analytics != blank %}
+      {% include scripts/analytics.liquid %}
+    {% endif %}
   </body>
 </html>

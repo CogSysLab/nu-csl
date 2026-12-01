@@ -1,0 +1,66 @@
+---
+layout: page
+permalink: /repositories/
+title: Code
+nav: true
+nav_order: 5
+description: Open-source software, datasets and paper code from the Cognitive Systems Lab.
+hero_eyebrow: Open source
+hero_title: Code & Software
+hero_text: Open-source toolkits, datasets and the code behind our papers, from brain–computer interfaces to physics-informed learning.
+hero_image: /assets/img/header/codebackground.webp
+---
+
+{%- assign code = site.data.code -%}
+{%- assign resources = site.data.repositories.resource_repos | default: empty -%}
+{%- assign research_repos = '' | split: '' -%}
+{%- assign resource_list = '' | split: '' -%}
+{%- for r in code.repos -%}
+  {%- if resources contains r.full_name -%}
+    {%- assign resource_list = resource_list | push: r -%}
+  {%- else -%}
+    {%- assign research_repos = research_repos | push: r -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<section class="section" style="padding-top:36px">
+  <div class="toolbar">
+    <label for="repo-search" class="sr-only">Search repositories</label>
+    <input id="repo-search" class="search-input" type="search" placeholder="Search {{ research_repos.size }} repositories by name, topic or language…" data-filter="#repo-grid" data-filter-items=".repo" data-filter-empty="#repo-empty" autocomplete="off">
+  </div>
+
+  {% if research_repos.size > 0 %}
+    <div class="grid grid-3" id="repo-grid">
+      {% for r in research_repos %}{% include repository/repo_card.liquid repo=r %}{% endfor %}
+    </div>
+    <p class="empty-state" id="repo-empty" hidden>No repositories match your search.</p>
+  {% else %}
+    <p class="empty-state">Repository data is unavailable right now. Browse the code directly on <a href="https://github.com/{{ site.github_username }}">GitHub</a>.</p>
+  {% endif %}
+</section>
+
+{% if resource_list.size > 0 %}
+<section class="section">
+  <div class="section-head"><h2>Lab resources</h2></div>
+  <div class="grid grid-3">
+    {% for r in resource_list %}{% include repository/repo_card.liquid repo=r %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if code.users.size > 0 %}
+<section class="section">
+  <div class="section-head">
+    <h2>Lab members on GitHub</h2>
+    <a class="more-link" href="https://github.com/{{ site.github_username }}">neu-spiral on GitHub {% include icon.liquid name="arrow-right" %}</a>
+  </div>
+  <div class="people-strip">
+    {% for u in code.users %}
+      <a class="gh-user" href="https://github.com/{{ u.login }}" title="{{ u.name | default: u.login }}">
+        <img src="https://avatars.githubusercontent.com/{{ u.login }}?s=128" alt="" width="64" height="64" loading="lazy" decoding="async">
+        <span>{{ u.name | default: u.login }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

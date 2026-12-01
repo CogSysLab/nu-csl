@@ -1,0 +1,41 @@
+---
+layout: default
+---
+<div class="container narrow">
+  <p style="margin:28px 0 0"><a href="{{ '/projects/' | relative_url }}" class="more-link">{% include icon.liquid name="chevron-left" %} All projects</a></p>
+  <header class="post-header" style="margin-top:14px">
+    <div class="project-meta" style="margin-bottom:10px">
+      {% if page.status == 'completed' %}<span class="chip">Completed</span>{% else %}<span class="chip chip-green">Active</span>{% endif %}
+      {% if page.sponsor %}<span class="chip chip-red">{{ page.sponsor }}</span>{% endif %}
+    </div>
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+  </header>
+
+  {% if page.img %}
+    {% assign pimg = page.img | split: '.' | first %}
+    <figure style="margin:0 0 8px">
+      <img class="rounded z-depth-1" src="{{ pimg | append: '-720.webp' | relative_url }}" alt="{{ page.title }}" width="720" height="405" fetchpriority="high" loading="eager" style="width:100%;max-height:380px;object-fit:{% if page.img_contain %}contain;background:#fff;padding:16px{% else %}cover{% endif %}">
+      {% if page.img_credit %}<figcaption>{{ page.img_credit }}</figcaption>{% endif %}
+    </figure>
+  {% endif %}
+
+  <dl class="project-facts">
+    {% if page.funding %}<div><dt>Funding</dt><dd>{{ page.funding }}</dd></div>{% endif %}
+    {% if page.years %}<div><dt>Years</dt><dd>{{ page.years }}</dd></div>{% endif %}
+    {% if page.partners %}<div><dt>Partners</dt><dd>{{ page.partners }}</dd></div>{% endif %}
+    {% if page.website %}<div><dt>Website</dt><dd><a href="{{ page.website }}">{{ page.website | remove: 'https://' | remove: 'http://' | remove: 'www.' | split: '/' | first }} {% include icon.liquid name="external" %}</a></dd></div>{% endif %}
+    {% if page.code %}<div><dt>Code</dt><dd><a href="{{ page.code }}">{{ page.code | remove: 'https://github.com/' }} {% include icon.liquid name="external" %}</a></dd></div>{% endif %}
+  </dl>
+
+  <article class="prose">{{ content }}</article>
+
+  {% if page.publications %}
+    {% capture pubs %}{% bibliography -f papers -q @*[{{ page.publications }}]* %}{% endcapture %}
+    {% assign pubs_text = pubs | strip_html | strip %}
+    {% if pubs_text != '' %}
+      <h2>Related publications</h2>
+      <div class="publications">{{ pubs }}</div>
+    {% endif %}
+  {% endif %}
+</div>

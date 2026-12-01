@@ -1,19 +1,17 @@
 ---
 layout: about
 inline: false
-group: Doctoral Researchers
-group_rank: 4
-
+group: PhD Students
+group_rank: 3
 title: Basak Celik
 description: Profile of Basak Celik, PhD candidate at the Cognitive Systems Lab
 lastname: Celik
 publications: "author^=*Basak Celik || renamed^=*Basak Celik || author^=*Celik || author^=*Çelik || renamed^=Basak Çelik"
-
 teaser: >
   I am a PhD candidate, working on developing machine learning algorithms for brain (EEG) and muscle signals (EMG). My main research interests are: self-supervised learning with EEG & EMG, real-time gesture recognition and multi-label classification, multimodal sensory fusion for Brain-Computer Interfaces. I also love playing guitar and piano!
 profile:
   name: Basak Celik
-  position:
+  role: PhD Candidate
   align: right
   image: profile_pictures/celikb.JPG
   email: celik.b@northeastern.edu

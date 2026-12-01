@@ -1,19 +1,20 @@
 ---
 layout: about
 inline: false
-group: Postdoctoral Researchers
-group_rank: 3
-
-title: Yunus Bicer
+group: Alumni
+group_rank: 10
+years: PhD 2024
+coadvisor: "Mathew Yarossi"
+title: Associate Research Scientist
+company: Northeastern University
 description: Profile of  Yunus Bicer,  PhD candidate at the Cognitive Systems Lab
 lastname: Bicer
 publications: "author^=*Bicer || author^=*Yunus Bicer || renamed^=*Yunus Bicer"
-
 teaser: >
   I am a PhD candidate interested in statistical inference on biosignals, near real-time system design, GUI development. A fun fact about me is that I am left handed, so, I am ineligible for any experiment that I designed.
 profile:
   name: Yunus Bicer
-  position: (coadvised with Mathew Yarossi)
+  role: PhD 2024
   align: right
   image: profile_pictures/yunusbicer.jpg
   email: bicer.y@northeastern.edu
@@ -29,4 +30,4 @@ profile:
     Huntington, Massachusetts
 ---
 
-Yunus Bicer is a Ph.D. candidate at Northeastern University Cognitive Systems Laboratory (CSL). He received his B.S and M.S. degrees in Aerospace Engineering from Istanbul Technical University in 2016 and 2019 respectively.
+Yunus Bicer received his Ph.D. from the Northeastern University Cognitive Systems Laboratory (CSL) in 2024 with the dissertation *Novel Methods for Electromyographic Hand Gesture Recognition: Expressive Gesture Sets with Minimal Calibration*, and is now an Associate Research Scientist at Northeastern. He received his B.S and M.S. degrees in Aerospace Engineering from Istanbul Technical University in 2016 and 2019 respectively.

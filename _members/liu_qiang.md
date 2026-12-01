@@ -1,20 +1,18 @@
 ---
 layout: about
 inline: false
-group: Doctoral Researchers
-group_rank: 4
+group: PhD Students
+group_rank: 3
 team_frontpage: true
-
 title: Qiang Liu
 description: Profile of Qiang Liu, M.Sc, PhD student
 lastname: Liu
 publications: "author^=*Qiang"
-
 teaser: >
   I am a first year Ph.D. student at Dr. Deniz. Erdogmus's lab. My research interest is open-source fast MRI sequence development and image reconstruction.
 profile:
-  name: Qiang Liu, M.Sc.
-  position: PhD student
+  name: Qiang Liu
+  role: PhD Student
   align: right
   image: profile_pictures/QiangLiu.jpg
   email: liu.qiang1@northeastern.edu

@@ -1,0 +1,10 @@
+{%- assign p = include.p -%}
+<div class="socials">
+  {%- if p.email -%}<a href="mailto:{{ p.email }}" title="Email">{% include icon.liquid name="mail" label="Email" %}</a>{%- endif -%}
+  {%- if p.website -%}{%- unless p.website contains 'linkedin.com' -%}<a href="{{ p.website }}" title="Website">{% include icon.liquid name="globe" label="Website" %}</a>{%- endunless -%}{%- endif -%}
+  {%- if p.scholar -%}{%- unless p.scholar contains 'sites.google' -%}<a href="{{ p.scholar }}" title="Google Scholar">{% include icon.liquid name="scholar" label="Google Scholar" %}</a>{%- endunless -%}{%- endif -%}
+  {%- if p.github -%}<a href="https://github.com/{{ p.github }}" title="GitHub">{% include icon.liquid name="github" label="GitHub" %}</a>{%- endif -%}
+  {%- if p.linkedin -%}<a href="https://www.linkedin.com/in/{{ p.linkedin }}/" title="LinkedIn">{% include icon.liquid name="linkedin" label="LinkedIn" %}</a>{%- endif -%}
+  {%- if p.orcid -%}<a href="https://orcid.org/{{ p.orcid }}" title="ORCID">{% include icon.liquid name="orcid" label="ORCID" %}</a>{%- endif -%}
+  {%- if p.twitter -%}<a href="https://x.com/{{ p.twitter }}" title="X / Twitter">{% include icon.liquid name="x" label="X" %}</a>{%- endif -%}
+</div>

@@ -3,13 +3,24 @@
   <nav class="container nav" aria-label="Main">
     <a class="brand" href="{{ '/' | relative_url }}">
       <img src="{{ '/assets/img/CSLlogo_larger.webp' | relative_url }}" alt="" width="75" height="38" loading="eager" decoding="async">
-      <span class="brand-text">{{ site.title }}<small>Northeastern University</small></span>
+      <span class="brand-text">
+        {{- site.title -}}
+        <small>Northeastern University</small></span
+      >
     </a>
     <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
       <span class="bar"></span>
     </button>
     <ul class="nav-links" id="nav-links">
-      <li><a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a></li>
+      <li>
+        <a
+          href="{{ '/' | relative_url }}"
+          {% if page.url == '/' %}
+            aria-current="page"
+          {% endif %}
+          >Home</a
+        >
+      </li>
       {% assign sorted_pages = site.pages | where: 'nav', true | sort: 'nav_order' %}
       {% for p in sorted_pages %}
         {% assign plink = p.url | relative_url %}
@@ -18,7 +29,16 @@
         {% if p.url == '/people/' and page.collection == 'members' %}{% assign active = true %}{% endif %}
         {% if p.url == '/projects/' and page.collection == 'projects' %}{% assign active = true %}{% endif %}
         {% if p.url == '/news/' and page.collection == 'news' %}{% assign active = true %}{% endif %}
-        <li><a href="{{ plink }}" {% if active %}aria-current="page"{% endif %}>{{ p.nav_title | default: p.title }}</a></li>
+        <li>
+          <a
+            href="{{ plink }}"
+            {% if active %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{- p.nav_title | default: p.title -}}
+          </a>
+        </li>
       {% endfor %}
     </ul>
   </nav>

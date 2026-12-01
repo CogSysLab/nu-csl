@@ -13,4 +13,4 @@ img: "/assets/img/projects/fetal-brain-mri.webp"
 img_credit: "Image: Hellerhoff, CC BY-SA 3.0, via Wikimedia Commons"
 ---
 
-In collaboration with Ali Gholipour at Boston Children's Hospital, the lab develops deep learning methods for fetal and early-brain MRI, including motion-robust super-resolution diffusion-weighted imaging and automated brain extraction and segmentation. Two CSL PhD dissertations came out of this collaboration: *Intelligent Magnetic Resonance Imaging: Application in Fetal MRI* (2018) and *Advancing Fetal Brain MRI Analysis with Deep Learning* (2025).
+In collaboration with Ali Gholipour at Boston Children's Hospital, the lab develops deep learning methods for fetal and early-brain MRI, including motion-robust super-resolution diffusion-weighted imaging and automated brain extraction and segmentation. Two CSL PhD dissertations came out of this collaboration: _Intelligent Magnetic Resonance Imaging: Application in Fetal MRI_ (2018) and _Advancing Fetal Brain MRI Analysis with Deep Learning_ (2025).

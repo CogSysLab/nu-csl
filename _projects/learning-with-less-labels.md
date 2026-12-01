@@ -14,4 +14,4 @@ img_contain: true
 img_credit: "Figure: Kalkanlı et al., TMLR 2025"
 ---
 
-Two DARPA efforts on learning when data or labels are scarce. In the *Learning with Less Labels* program, the team (led by Charles River Analytics) combined probabilistic models with meta-learning and active learning to reduce labeling needs. *Signal Processing in Neural Networks* (SPiNN), an 18-month DARPA contract led by Prof. Erdoğmuş, applied deep neural networks to wireless communications and IoT problems where training data is limited.
+Two DARPA efforts on learning when data or labels are scarce. In the _Learning with Less Labels_ program, the team (led by Charles River Analytics) combined probabilistic models with meta-learning and active learning to reduce labeling needs. _Signal Processing in Neural Networks_ (SPiNN), an 18-month DARPA contract led by Prof. Erdoğmuş, applied deep neural networks to wireless communications and IoT problems where training data is limited.

@@ -30,4 +30,4 @@ profile:
     Huntington, Massachusetts
 ---
 
-Yunus Bicer received his Ph.D. from the Northeastern University Cognitive Systems Laboratory (CSL) in 2024 with the dissertation *Novel Methods for Electromyographic Hand Gesture Recognition: Expressive Gesture Sets with Minimal Calibration*, and is now an Associate Research Scientist at Northeastern. He received his B.S and M.S. degrees in Aerospace Engineering from Istanbul Technical University in 2016 and 2019 respectively.
+Yunus Bicer received his Ph.D. from the Northeastern University Cognitive Systems Laboratory (CSL) in 2024 with the dissertation _Novel Methods for Electromyographic Hand Gesture Recognition: Expressive Gesture Sets with Minimal Calibration_, and is now an Associate Research Scientist at Northeastern. He received his B.S and M.S. degrees in Aerospace Engineering from Istanbul Technical University in 2016 and 2019 respectively.

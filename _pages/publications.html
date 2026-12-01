@@ -12,13 +12,15 @@ hero_image: /assets/img/header/writingbackground.webp
 bib_search: true
 ---
 
-<div class="section" style="padding-top:28px">
-  <div class="toolbar" style="margin-bottom:0">
-    <div class="pub-toolbar" style="flex:1 1 320px">
+<div class="section" style="padding-top: 28px">
+  <div class="toolbar" style="margin-bottom: 0">
+    <div class="pub-toolbar" style="flex: 1 1 320px">
       <label for="bibsearch" class="sr-only">Filter publications</label>
-      <input type="search" id="bibsearch" spellcheck="false" autocomplete="off" placeholder="Filter by title, author, venue or year…">
+      <input type="search" id="bibsearch" spellcheck="false" autocomplete="off" placeholder="Filter by title, author, venue or year…" />
     </div>
-    <a class="btn btn-outline" href="https://scholar.google.com/citations?user={{ site.scholar_userid | split: '&' | first }}">{% include icon.liquid name="scholar" %} Google Scholar</a>
+    <a class="btn btn-outline" href="https://scholar.google.com/citations?user={{ site.scholar_userid | split: '&' | first }}"
+      >{% include icon.liquid name="scholar" %} Google Scholar</a
+    >
   </div>
 
   <div class="publications">

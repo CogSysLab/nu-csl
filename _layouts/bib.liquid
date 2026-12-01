@@ -45,23 +45,46 @@
         {%- assign clean_last_name = author_last_name | downcase | remove_accents -%}
         {%- if site.data.coauthors[clean_last_name] -%}
           {%- for coauthor in site.data.coauthors[clean_last_name] -%}
-            {%- if coauthor.firstname contains author.first -%}{%- assign coauthor_url = coauthor.url -%}{%- break -%}{%- endif -%}
+            {%- if coauthor.firstname contains author.first -%}
+              {%- assign coauthor_url = coauthor.url -%}
+              {%- break -%}
+            {%- endif -%}
           {%- endfor -%}
         {%- endif -%}
         {%- if forloop.length > 1 -%}
           {%- if forloop.first == false %}, {% endif -%}
           {%- if forloop.last and author_array_limit == author_array_size %}and {% endif -%}
         {%- endif -%}
-        {%- if author_is_self -%}<em>{{ author.first }} {{ author_last_html }}</em>
-        {%- elsif coauthor_url -%}<a href="{{ coauthor_url }}">{{ author.first }} {{ author_last_html }}</a>
-        {%- else -%}{{ author.first }} {{ author_last_html }}{%- endif -%}
+        {%- if author_is_self -%}
+          <em>
+            {{- author.first }}
+            {{ author_last_html -}}
+          </em>
+        {%- elsif coauthor_url -%}
+          <a href="{{ coauthor_url }}">
+            {{- author.first }}
+            {{ author_last_html -}}
+          </a>
+        {%- else -%}
+          {{ author.first }}
+          {{ author_last_html }}
+        {%- endif -%}
       {%- endfor -%}
       {%- assign more_authors = author_array_size | minus: author_array_limit -%}
       {%- if more_authors > 0 -%}
         {%- capture more_authors_hide -%}{{ more_authors }} more author{% if more_authors > 1 %}s{% endif %}{%- endcapture -%}
         {%- capture more_authors_show -%}{%- for author in entry.author_array offset: author_array_limit -%}{{ author.first }} {{ author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' }}{% unless forloop.last %}, {% endunless %}{%- endfor -%}{%- endcapture -%}
         , and
-        <span class="more-authors" role="button" tabindex="0" title="Show all authors" data-short="{{ more_authors_hide }}" data-full="{{ more_authors_show | escape }}">{{ more_authors_hide }}</span>
+        <span
+          class="more-authors"
+          role="button"
+          tabindex="0"
+          title="Show all authors"
+          data-short="{{ more_authors_hide }}"
+          data-full="{{ more_authors_show | escape }}"
+        >
+          {{- more_authors_hide -}}
+        </span>
       {%- endif -%}
     </div>
 
@@ -76,46 +99,113 @@
     {%- else -%}
       {%- capture entrytype -%}{%- endcapture -%}
     {%- endif -%}
-    {%- if entry.month -%}{%- capture entrymonth -%} {{ entry.month | capitalize }}{%- endcapture -%}{%- endif -%}
-    {%- if entry.year -%}{%- capture entryyear -%} {{ entry.year }}{%- endcapture -%}{%- endif -%}
-    {%- if entry.location -%}{%- capture entrytype -%}{{ entrytype }}, {{ entry.location }}{%- endcapture -%}{%- endif -%}
-    {%- if entry.additional_info -%}{%- capture entrytype -%}{{ entrytype }}{{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' }}{%- endcapture -%}{%- endif -%}
+    {%- if entry.month -%}
+      {%- capture entrymonth -%} {{ entry.month | capitalize }}{%- endcapture -%}
+    {%- endif -%}
+    {%- if entry.year -%}
+      {%- capture entryyear -%} {{ entry.year }}{%- endcapture -%}
+    {%- endif -%}
+    {%- if entry.location -%}
+      {%- capture entrytype -%}{{ entrytype }}, {{ entry.location }}{%- endcapture -%}
+    {%- endif -%}
+    {%- if entry.additional_info -%}
+      {%- capture entrytype -%}{{ entrytype }}{{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' }}{%- endcapture -%}
+    {%- endif -%}
     {%- assign entrytype_text = entrytype | strip_html | strip -%}
-    <div class="periodical">{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %},{% endif %}{{ entrymonth }}{{ entryyear }}</div>
-    {% if entry.note %}<div class="periodical">{{ entry.note | strip }}</div>{% endif %}
+    <div class="periodical">
+      {{ entrytype -}}
+      {%- if entrytype_text != '' and entryyear != '' %},{% endif -%}
+      {{- entrymonth -}}
+      {{- entryyear }}
+    </div>
+    {% if entry.note %}
+      <div class="periodical">{{ entry.note | strip }}</div>
+    {% endif %}
 
     {% if entry.status or entry.abbr or entry.award %}
       <div class="badges-row">
-        {% if entry.abbr %}<span class="chip chip-red">{{ entry.abbr }}</span>{% endif %}
-        {% if entry.status == 'under review' %}<span class="chip">Under review</span>{% elsif entry.status == 'arxiv' %}<span class="chip">Preprint</span>{% endif %}
-        {% if entry.award %}<span class="chip chip-green">{{ entry.award_name | default: 'Award' }}</span>{% endif %}
+        {% if entry.abbr -%}
+          <span class="chip chip-red">{{ entry.abbr }}</span>
+        {%- endif %}
+        {% if entry.status == 'under review' -%}
+          <span class="chip">Under review</span>
+        {%- elsif entry.status == 'arxiv' -%}
+          <span class="chip">Preprint</span>
+        {%- endif %}
+        {% if entry.award -%}
+          <span class="chip chip-green">{{ entry.award_name | default: 'Award' }}</span>
+        {%- endif %}
       </div>
     {% endif %}
 
     <div class="links">
-      {%- if entry.abstract -%}<button type="button" data-pub-toggle="abstract" aria-expanded="false">Abstract</button>{%- endif -%}
-      {%- if entry.award -%}<button type="button" data-pub-toggle="award" aria-expanded="false">{{ entry.award_name | default: 'Award' }}</button>{%- endif -%}
-      {%- if entry.bibtex_show -%}<button type="button" data-pub-toggle="bibtex" aria-expanded="false">BibTeX</button>{%- endif -%}
-      {%- if entry.pdf -%}<a href="{% if entry.pdf contains '://' %}{{ entry.pdf }}{% else %}{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}{% endif %}">PDF</a>{%- endif -%}
-      {%- if entry.doi -%}<a href="https://doi.org/{{ entry.doi }}">DOI</a>{%- endif -%}
-      {%- if entry.arxiv -%}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{%- endif -%}
-      {%- if entry.html -%}<a href="{% if entry.html contains '://' %}{{ entry.html }}{% else %}{{ entry.html | prepend: '/assets/html/' | relative_url }}{% endif %}">HTML</a>{%- endif -%}
-      {%- if entry.code -%}<a href="{{ entry.code }}">Code</a>{%- endif -%}
-      {%- if entry.website -%}<a href="{{ entry.website }}">Website</a>{%- endif -%}
-      {%- if entry.video -%}<a href="{{ entry.video }}">Video</a>{%- endif -%}
-      {%- if entry.supp -%}<a href="{% if entry.supp contains '://' %}{{ entry.supp }}{% else %}{{ entry.supp | prepend: '/assets/pdf/' | relative_url }}{% endif %}">Supp</a>{%- endif -%}
-      {%- if entry.poster -%}<a href="{% if entry.poster contains '://' %}{{ entry.poster }}{% else %}{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}{% endif %}">Poster</a>{%- endif -%}
-      {%- if entry.slides -%}<a href="{% if entry.slides contains '://' %}{{ entry.slides }}{% else %}{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}{% endif %}">Slides</a>{%- endif -%}
-      {%- if entry.blog -%}<a href="{{ entry.blog }}">Blog</a>{%- endif -%}
+      {%- if entry.abstract -%}
+        <button type="button" data-pub-toggle="abstract" aria-expanded="false">Abstract</button>
+      {%- endif -%}
+      {%- if entry.award -%}
+        <button type="button" data-pub-toggle="award" aria-expanded="false">{{ entry.award_name | default: 'Award' }}</button>
+      {%- endif -%}
+      {%- if entry.bibtex_show -%}
+        <button type="button" data-pub-toggle="bibtex" aria-expanded="false">BibTeX</button>
+      {%- endif -%}
+      {%- if entry.pdf -%}
+        <a href="{% if entry.pdf contains '://' %}{{ entry.pdf }}{% else %}{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}{% endif %}"
+          >PDF</a
+        >
+      {%- endif -%}
+      {%- if entry.doi -%}
+        <a href="https://doi.org/{{ entry.doi }}">DOI</a>
+      {%- endif -%}
+      {%- if entry.arxiv -%}
+        <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>
+      {%- endif -%}
+      {%- if entry.html -%}
+        <a href="{% if entry.html contains '://' %}{{ entry.html }}{% else %}{{ entry.html | prepend: '/assets/html/' | relative_url }}{% endif %}"
+          >HTML</a
+        >
+      {%- endif -%}
+      {%- if entry.code -%}
+        <a href="{{ entry.code }}">Code</a>
+      {%- endif -%}
+      {%- if entry.website -%}
+        <a href="{{ entry.website }}">Website</a>
+      {%- endif -%}
+      {%- if entry.video -%}
+        <a href="{{ entry.video }}">Video</a>
+      {%- endif -%}
+      {%- if entry.supp -%}
+        <a href="{% if entry.supp contains '://' %}{{ entry.supp }}{% else %}{{ entry.supp | prepend: '/assets/pdf/' | relative_url }}{% endif %}"
+          >Supp</a
+        >
+      {%- endif -%}
+      {%- if entry.poster -%}
+        <a href="{% if entry.poster contains '://' %}{{ entry.poster }}{% else %}{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}{% endif %}"
+          >Poster</a
+        >
+      {%- endif -%}
+      {%- if entry.slides -%}
+        <a href="{% if entry.slides contains '://' %}{{ entry.slides }}{% else %}{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}{% endif %}"
+          >Slides</a
+        >
+      {%- endif -%}
+      {%- if entry.blog -%}
+        <a href="{{ entry.blog }}">Blog</a>
+      {%- endif -%}
     </div>
 
-    {% if entry.award %}<div class="award hidden">{{ entry.award | markdownify }}</div>{% endif %}
-    {% if entry.abstract %}<div class="abstract hidden"><p>{{ entry.abstract }}</p></div>{% endif %}
+    {% if entry.award %}
+      <div class="award hidden">{{ entry.award | markdownify }}</div>
+    {% endif %}
+    {% if entry.abstract %}
+      <div class="abstract hidden">
+        <p>{{ entry.abstract }}</p>
+      </div>
+    {% endif %}
     {% if entry.bibtex_show %}
       <div class="bibtex hidden">
         {% highlight bibtex %}
         {{- entry.bibtex | hideCustomBibtex -}}
-        {% endhighlight %}
+      {% endhighlight %}
       </div>
     {% endif %}
   </div>

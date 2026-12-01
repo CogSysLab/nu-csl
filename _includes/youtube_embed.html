@@ -1,9 +1,11 @@
 <figure>
   <div class="video-embed">
     <button type="button" data-youtube="{{ include.youtubecode }}" aria-label="Play video: {{ include.caption | escape }}">
-      <img src="https://i.ytimg.com/vi/{{ include.youtubecode }}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+      <img src="https://i.ytimg.com/vi/{{ include.youtubecode }}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360" />
       <span class="play" aria-hidden="true"></span>
     </button>
   </div>
-  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+  {% if include.caption %}
+  <figcaption>{{ include.caption }}</figcaption>
+  {% endif %}
 </figure>

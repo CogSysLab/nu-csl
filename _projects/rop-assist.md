@@ -14,6 +14,6 @@ img: "/assets/img/projects/rop-assist.webp"
 img_credit: "Photo: Realistroot, CC0, via Wikimedia Commons"
 ---
 
-This NSF Smart and Connected Health project, a companion to the NIH i-ROP effort, prototyped an *Assistive Integrative Support Tool* (ASSIST) for retinopathy of prematurity. The system combines automated retinal image analysis with clinical risk factors and uses probabilistic models trained on both diagnostic class labels and experts' pairwise severity comparisons.
+This NSF Smart and Connected Health project, a companion to the NIH i-ROP effort, prototyped an _Assistive Integrative Support Tool_ (ASSIST) for retinopathy of prematurity. The system combines automated retinal image analysis with clinical risk factors and uses probabilistic models trained on both diagnostic class labels and experts' pairwise severity comparisons.
 
 The project produced methods for learning from comparisons, such as spectral ranking and deep ranking models, that became part of several PhD dissertations in the lab.

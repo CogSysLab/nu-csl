@@ -1,10 +1,20 @@
 ---
 layout: default
 ---
-{% if page._styles %}<style>{{ page._styles }}</style>{% endif %}
+{% if page._styles %}
+  <style>
+    {{ page._styles }}
+  </style>
+{% endif %}
 <div class="container narrow">
   <header class="post-header">
-    <p class="eyebrow">{% if page.collection == 'news' %}<a href="{{ '/news/' | relative_url }}">News</a>{% else %}Post{% endif %}</p>
+    <p class="eyebrow">
+      {% if page.collection == 'news' -%}
+        <a href="{{ '/news/' | relative_url }}">News</a>
+      {%- else -%}
+        Post
+      {%- endif %}
+    </p>
     <h1 class="post-title">{{ page.title }}</h1>
     <p class="post-meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
@@ -30,5 +40,7 @@ layout: default
 
   {% if site.giscus and page.giscus_comments %}{% include giscus.liquid %}{% endif %}
 
-  <p style="margin-top:40px"><a class="btn btn-outline" href="{{ '/news/' | relative_url }}">{% include icon.liquid name="chevron-left" %} All news</a></p>
+  <p style="margin-top:40px">
+    <a class="btn btn-outline" href="{{ '/news/' | relative_url }}">{% include icon.liquid name="chevron-left" %} All news</a>
+  </p>
 </div>

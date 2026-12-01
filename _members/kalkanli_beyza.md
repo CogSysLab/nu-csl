@@ -1,10 +1,10 @@
 ---
 layout: about
 inline: false
-group: Doctoral Researchers
-group_rank: 4
+group: PhD Students
+group_rank: 3
+coadvisor: "Jennifer Dy and Stratis Ioannidis"
 team_frontpage: true
-
 title: Beyza Kalkanlı
 description: Profile of Beyza Kalkanlı, Doctoral Researcher at the Cognitive Systems Lab
 lastname: Kalkanlı

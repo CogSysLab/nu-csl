@@ -27,4 +27,10 @@ group :other_plugins do
     gem 'css_parser'
     gem 'feedjira'
     gem 'httparty'
+    # stdlib gems that became bundled gems in Ruby 3.4+/4.0 (needed for local builds)
+    gem 'ostruct'
+    gem 'csv'
+    gem 'bigdecimal'
+    gem 'logger'
+    gem 'base64'
 end

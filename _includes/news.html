@@ -1,22 +1,20 @@
-<div class="news">
-  {% if site.news %}
-  <div class="table-responsive">
-    <table class="table table-sm table-borderless">
-      {% assign news = site.news | reverse %} {% for item in news limit: site.news_limit %}
-      <tr>
-        <th scope="row">{{ item.date | date: "%b %Y" }}</th>
-        <td>
-          {% if item.inline %} {{ item.content | remove: '
-          <p>' | remove: '</p>
-          ' | emojify }} {% else %}
-          <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+{%- assign limit = include.limit | default: site.announcements.limit | default: 5 -%}
+{%- assign news = site.news | sort: 'date' | reverse -%}
+{% if news.size > 0 %}
+  <ul class="news-list">
+    {% for item in news limit: limit %}
+      <li>
+        <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%b %-d, %Y' }}</time>
+        <div>
+          {% if item.inline %}
+            {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+          {% else %}
+            <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
           {% endif %}
-        </td>
-      </tr>
-      {% endfor %}
-    </table>
-  </div>
-  {% else %}
-  <p>No news so far...</p>
-  {% endif %}
-</div>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">No news yet.</p>
+{% endif %}

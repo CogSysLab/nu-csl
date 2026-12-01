@@ -1,0 +1,37 @@
+{%- assign r = include.repo -%}
+{%- case r.language -%}
+  {%- when 'Python' -%}{%- assign lang_color = '#3572A5' -%}
+  {%- when 'Jupyter Notebook' -%}{%- assign lang_color = '#DA5B0B' -%}
+  {%- when 'MATLAB' -%}{%- assign lang_color = '#e16737' -%}
+  {%- when 'C++' -%}{%- assign lang_color = '#f34b7d' -%}
+  {%- when 'C' -%}{%- assign lang_color = '#555555' -%}
+  {%- when 'JavaScript' -%}{%- assign lang_color = '#f1e05a' -%}
+  {%- when 'TypeScript' -%}{%- assign lang_color = '#3178c6' -%}
+  {%- when 'HTML' -%}{%- assign lang_color = '#e34c26' -%}
+  {%- when 'R' -%}{%- assign lang_color = '#198CE7' -%}
+  {%- when 'Julia' -%}{%- assign lang_color = '#a270ba' -%}
+  {%- else -%}{%- assign lang_color = '#8b949e' -%}
+{%- endcase -%}
+{%- assign repo_desc = r.description | default: site.data.repo_descriptions[r.full_name] | default: 'No description provided.' | strip -%}
+{%- assign first_ch = repo_desc | slice: 0 -%}
+{%- assign last_ch = repo_desc | slice: -1 -%}
+{%- if first_ch == '"' and last_ch == '"' -%}{%- assign inner_len = repo_desc.size | minus: 2 -%}{%- assign repo_desc = repo_desc | slice: 1, inner_len -%}{%- endif -%}
+{%- if r.html_url -%}{%- assign repo_url = r.html_url -%}{%- else -%}{%- assign repo_url = 'https://github.com/' | append: r.full_name -%}{%- endif -%}
+<a class="card repo" href="{{ repo_url }}" data-search="{{ r.full_name | downcase }} {{ repo_desc | downcase | escape }} {{ r.language | downcase }} {{ r.topics | join: ' ' }}">
+  <div class="card-body">
+    <div class="repo-name">
+      {% include icon.liquid name="repo" %}
+      <span><span class="owner">{{ r.owner | default: r.full_name | split: '/' | first }}/</span>{{ r.name }}</span>
+    </div>
+    <p class="card-text clamp-3">{{ repo_desc | escape }}</p>
+    {% if r.topics and r.topics.size > 0 %}
+      <div class="chips">{% for t in r.topics limit: 4 %}<span class="chip">{{ t }}</span>{% endfor %}</div>
+    {% endif %}
+    <div class="repo-stats">
+      {% if r.language %}<span><i class="lang-dot" style="background:{{ lang_color }}"></i>{{ r.language }}</span>{% endif %}
+      <span title="Stars">{% include icon.liquid name="star" %}{{ r.stargazers_count | default: 0 }}</span>
+      <span title="Forks">{% include icon.liquid name="fork" %}{{ r.forks_count | default: 0 }}</span>
+      {% if r.pushed_at %}<span title="Last updated">{% include icon.liquid name="clock" %}{{ r.pushed_at | date: '%b %Y' }}</span>{% endif %}
+    </div>
+  </div>
+</a>

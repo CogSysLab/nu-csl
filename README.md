@@ -1,202 +1,108 @@
-# Cognitive Systems Lab
+# Cognitive Systems Lab website
 
 <div align="center">
 
-[![Preview](readme_preview/CSLlogo.png)](https://cogsyslab.github.io/nu-csl/)
+[![Cognitive Systems Lab](readme_preview/CSLlogo.png)](https://cogsyslab.github.io/nu-csl/)
 
-## **A simple , clean , and response [Jekyll](https://jekyllrb.com/) website for the Cognitive Systems Lab**
-
-[![deploy](https://github.com/alshedivat/al-folio/actions/workflows/deploy.yml/badge.svg)](https://github.com/alshedivat/al-folio/actions/workflows/deploy.yml)
-[![Maintainers](https://img.shields.io/badge/maintainers-2-success.svg)](#maintainers)
-[![GitHub contributors](https://img.shields.io/github/contributors/alshedivat/al-folio.svg)](https://github.com/alshedivat/al-folio/graphs/contributors/)
-
-[![GitHub license](https://img.shields.io/github/license/alshedivat/al-folio?color=blue)](https://github.com/alshedivat/al-folio/blob/main/LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/CogSysLab/nu-csl)](https://github.com/CogSysLab/nu-csl)
-[![GitHub forks](https://img.shields.io/github/forks/CogSysLab/nu-csl)](https://github.com/CogSysLab/nu-csl)
+Website of the Northeastern University **Cognitive Systems Lab (CSL)**, led by Prof. Deniz Erdoğmuş.
+Live at **<https://cogsyslab.github.io/nu-csl/>**.
 
 </div>
 
-## Inspiration from other labs
+The site is a Jekyll site that started from [al-folio](https://github.com/alshedivat/al-folio) and was rebuilt for speed on phones:
 
-We drew inspiration from many other **al-folio** and [Jekyll](https://jekyllrb.com/) websites, including:
+- **One small stylesheet** (`assets/css/main.scss`) and **one small script** (`assets/js/site.js`). No Bootstrap, MDB, jQuery, Font Awesome or web fonts; icons are inline SVG (`_includes/icon.liquid`).
+- **Optimized images**: pages load pre-sized WebP variants (see [Images](#images)).
+- **No third-party requests on first load**: the Code page is rendered at build time from the GitHub API, YouTube embeds load only on click, and citation badges are off.
 
-★ <a href="https://kordinglab.com/" target="_blank"> Kording Lab </a>
-★ <a href="https://sanderslab.github.io/" target="_blank"> Sanders Lab </a>
-★ <a href="https://fraserlab.com/news/" target="_blank"> Fraser Lab </a>
-★ <a href="https://www.allanlab.org/aboutwebsite.html" target="_blank"> Allan Lab</a>
-★ <a href="https://drummondlab.org/" target="_blank"> Drummond Lab </a>
-★ <a href="https://programming-group.com/" target="_blank"> Programming Group </a>
-★ <a href="https://liralab.usc.edu/" target="_blank"> Lira Lab </a>
-★
+## Where things live
 
-### Preview Site Locally
+| What | File(s) |
+| --- | --- |
+| Home page text, research areas, affiliations | `_pages/about.md` (front matter), layout `_layouts/home.html` |
+| Current members (one page each) | `_members/<last>_<first>.md` |
+| Alumni (PhD, postdoc, MS) | `_data/alumni.yml` |
+| Research projects (one page each) | `_projects/<slug>.md` |
+| Publications | `_bibliography/papers.bib` (`status={published}` or `{under review}`, `selected={true}` shows on home) |
+| News | `_news/*.md` |
+| Code page repositories | `_data/repositories.yml` (+ fallback cache `_data/repo_cache.json`) |
+| Lab photo strip on the home page | `_data/gallery.yml` |
+| Navigation | front matter `nav: true` and `nav_order` in `_pages/*` |
 
-You can build your GitHub Pages site locally to preview and test changes to your site by following the instructions from github documentation [here](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll).
-After following the instructions go to the local repository folder and run the following command (this is just done once unless new gems are added)
+### Adding a lab member
 
-```bash
-bundle install
-```
-
-Then run the following command to build the site and serve it locally
-
-```bash
-bundle exec jekyll serve --force_polling
-```
-
-## Getting started
-
-Want to learn more about Jekyll? Check out [this tutorial](https://www.taniarascia.com/make-a-static-website-with-jekyll/). Why Jekyll? Read [Andrej Karpathy's blog post](https://karpathy.github.io/2014/07/01/switching-to-jekyll/)! Why write a blog? Read [Rachel Thomas blog post](https://medium.com/@racheltho/why-you-yes-you-should-blog-7d2544ac1045).
-
-## Customizing
-
-For more customization details please refer to [CUSTOMIZE.md](CUSTOMIZE.md) and [al-folio](https://github.com/alshedivat/al-folio)
-
----
-
-### Add People Profiles
-
-1. Create a new `.md` file in the `_members` directory with the filename as `lastname_firstname.md`
-2. Add the following fields to the file:
+Create `_members/lastname_firstname.md`:
 
 ```yaml
 ---
 layout: about
-inline: false
-group: Doctoral Researchers
-group_rank: 4
-team_frontpage: true
-
-title: First Last Name
-description: Profile of First Last Name, Doctoral Researcher at the Cognitive Systems Lab
-lastname: Last Name
-publications: "author^=*Potter || author^=Michael Potter || renamed^=*Michael Potter" # (these are query filters to link your publications!)
-teaser: > # 1-2 sentences shortly describing yourself
-  I am a PhD student interested in ...
+group: PhD Students        # Faculty | Staff | Postdoctoral Researchers | PhD Students | ...
+group_rank: 3              # order of the group on the Team page
+lastname: Lastname
+title: First Lastname
+coadvisor: "Name"          # optional
+publications: "author^=*Lastname"   # optional: lists their papers on their profile
+teaser: >
+  One or two sentences shown on the Team page card.
 profile:
-  name: First Last Name
-  align: right
-  image: profile_pictures/<your profile picture name>.jpeg # should be lastname_firstname.jpeg
-  role: coadvised with ... # Examples are PhD Candidate, or Coadvised by so and so
-  email: <your email>>@northeastern.edu
-  linkedin: linkedin username # For example, the username in https://www.linkedin.com/in/username
-  website:
-  scholar: google scholar link
-  address: >
-    College of Engineering<br />
-    EXP 760 <br />
-    Boston <br />
-    Huntington, Massachusetts
+  name: First Lastname
+  role: PhD Student
+  image: profile_pictures/firstl.jpg   # optional; initials are shown if missing
+  email: you@northeastern.edu
+  website: https://...
+  scholar: https://scholar.google.com/citations?user=...
+  github: your-github-login
+  linkedin: your-linkedin-handle
 ---
-Michael Potter is a Ph.D candidate ... # Profile description(or whatever markdown / html you want to add)
+Longer bio for the profile page (Markdown).
 ```
 
-3. Save your profile picture to the `img\profile_pictures` directory. Try to make it as close as possibly to equal width and height dimension.
+Then create the optimized photo (see [Images](#images)).
 
-**Profile preview card**  
-[![People Preview](readme_preview/people_card.png)](https://cogsyslab.github.io/nu-csl/people)
+When someone graduates, delete or keep their member file (keeping it keeps their profile page) and add an entry to `_data/alumni.yml` with `year`, `thesis`, and `now` (current position) or `after` (first position after the lab).
 
-**Full profile displayed when clicking on the profile preview card**  
-[![People Profile Preview](readme_preview/people_profile.png)](https://cogsyslab.github.io/nu-csl/people)
+### Adding a project
 
----
+Create `_projects/<slug>.md` with `title`, `summary`, `status` (`active` or `completed`), `importance` (sort order), `sponsor`, `funding`, `years`, `partners`, optional `website`, `code`, `img`, `img_contain: true` (for diagrams) and `img_credit`. The body is Markdown.
 
-### Publications
+## Images
 
-Your publications' page is generated automatically from your BibTex bibliography. Simply edit [\_bibliography/papers.bib](_bibliography/papers.bib). You can also add new `*.bib` files and customize the look of your publications however you like by editing [\_pages/publications.md](_pages/publications.md). By default, the publications will be sorted preprint and published status, then by year and the most recent will be displayed first.
+Templates never load original photos. They load WebP variants that you generate once with ImageMagick:
 
-You can add extra information to a publication, like a PDF file in the [assets/pdf/](assets/pdf/) directory and add the path to the PDF file in the BibTeX entry with the `pdf` field. Some of the supported fields are: `abstract`, `altmetric`, `arxiv`, `bibtex_show`, `blog`, `code`, `dimensions`, `doi`, `eprint`, `html`, `isbn`, `pdf`, `pmid`, `poster`, `slides`, `supp`, `video`, and `website`.
+| Image | Variant the site loads | Command |
+| --- | --- | --- |
+| Profile photo `profile_pictures/x.jpg` | `profile_pictures/opt/x.webp` (400×400) | `magick x.jpg -auto-orient -resize 400x400^ -gravity center -extent 400x400 -strip -quality 80 opt/x.webp` |
+| Project image `projects/.../x.png` | `x-720.webp` next to it | `magick x.png -resize '720x>' -strip -quality 78 x-720.webp` |
+| Gallery photo `gallery/x.jpg` | `x-720.webp` and `x-1280.webp` | `magick x.jpg -resize '720x>' -quality 70 x-720.webp` (and `1280x>`) |
+| Page banner `header/x.jpg` | `x-800.webp` and `x-1600.webp` | `magick x.jpg -resize '800x>' -quality 66 x-800.webp` (and `1600x>`) |
+| Publication preview `publication_preview/x.png` | `publication_preview/thumb/x.webp` | `magick x.png -resize '480x480>' -strip -quality 78 thumb/x.webp` |
 
-More details may be found at the [Jekyll-Scholar documentation](https://github.com/inukshuk/jekyll-scholar).
+## Code page
 
-#### Adding a new publication
+`_plugins/github_repos.rb` reads `_data/repositories.yml` during the build, fetches repository and user metadata from the GitHub API (using `GITHUB_TOKEN`, which the deploy workflow passes from `secrets.PAT_TOKEN` or the built-in token), and renders plain HTML cards. If the API is unreachable, it falls back to `_data/repo_cache.json`. Refresh that cache now and then:
 
-1. Add a new publication to your BibTeX file by appending the BibTeX of the new paper to [\_bibliography/papers.bib](_bibliography/papers.bib).
-2. Add the following fields to the BibTeX entry for the new paper:
-
-```yaml
-renamed={Michael Potter , Deniz Erdogmus}, # spell out full names of the authors to easily link the paper to user profiles
-preview={J_Potter_UAVRec_TAES_2024.png}, # display a preview image of the paper
-abstract={Write your abstract of paper here},
-html= {Link to your paper here likehttps://ieeexplore.ieee.org/abstract/document/10638802},
-status={published}, # published , arxiv , submitted
-selected={true}, # true / false. If true, displays the paper on the about page of the website AND the publications page
-abbr={TAES}, # Abbreviation for the journal / venue
-year={2023},
+```bash
+python bin/update_repo_cache.py
 ```
 
-3. Add a preview image of the paper to the `assets\img\publication_preview` directory.
-   Save the image using the SPIRAL naming conventions found in the [SPIRAL handbook](https://github.com/neu-spiral/SPIRAL-Handbook/wiki/writing-papers#package-naming-conventions).
-   To reduce the memory footprint of the preview image, use [squoosh.app](https://squoosh.app/) to convert the image to `webp` format.
-   [![Publications Preview](readme_preview/publications.png)](https://cogsyslab.github.io/nu-csl/publications/)
+Set `GITHUB_REPOS_OFFLINE=1` to build from the cache without network access.
 
----
+## Building locally
 
-### Adding a new news post
+With Docker (no local Ruby needed):
 
-1. Add a new markdown (`.md`) file to the `/_news/` folder
-2. Add the following `markdown` and `html`/`liquid` template from the `/_includes/` folder
-
-```markdown
----
-layout: post
-title: 🎉 2 Papers accepted to AAAI 2025! 🎉
-date: 2024-12-09
-inline: false
-related_posts: false
----
-
-{% include news/paper_announcement.html
-    profile_images="ElifnurSunger.png" <!-- The authors profile picture found in assets/img/profile_pictures  -->
-    author_names="Elifnur Sunger" <!-- The authors first and last name separated by a space -->
-    paper_title="MarkovType: A Markov Decision Process" <!-- The manuscript title -->
-    paper_description="paragraph about paper" <!-- details about the paper and publication venue -->
-%}
+```bash
+docker run --rm -v "$PWD:/srv/jekyll" -w /srv/jekyll -e JEKYLL_ENV=production \
+  --entrypoint bash amirpourmand/al-folio:v0.12.1 \
+  -lc "bundle install && bundle exec jekyll build --baseurl /nu-csl"
 ```
 
-To see how to add multiple authors and profile pictures to the `news/paper_announcement.html` template, look at the `_news/12102024_TBME.md` file as an example.
+or `docker compose up` to serve with live reload, or `bundle install && bundle exec jekyll serve` with Ruby installed.
 
-### GitHub's repositories and user profiles
+## Deployment
 
-We display GitHub repositories and user profiles on the `/repositories/` page.
+Pushing to `main` runs `.github/workflows/jekyll.yml`, which builds the site and deploys it to GitHub Pages. A daily scheduled rebuild (`refresh.yml`) keeps the Code page's star counts current.
 
-[![Repositories Preview](readme_preview/repositories.png)](https://cogsyslab.github.io/nu-csl/repositories/)
+## License
 
-#### Adding a new github user profile
-
-1. Edit the `_data/repositories.yml` and add the username to to the list of `github_users`
-
-#### Adding a new github repository
-
-1. Edit the `_data/repositories.yml` and add the github repository to to the list of `github_repos` as `username/repo_name`
-   **OR**
-2. Add the CSL team (under the SPIRAL organization) to the github repository's collaborators following the instructions [here](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-teams-and-people-with-access-to-your-repository).
-   If you do this, the repository will automatically be added to the `/repositories/` page on the website, and you do not need to do step 1. You will find your repository under the `_data/repositories_scrape.yml`.
-
-Note, your github repository will only appear on the `/repositories/` page if it is public.
-
-```yaml
-github_users:
-  - Yunusbcr
-  - mlpotter
-  - klockwood19
-  - ahmetdemirkayaee
-  - akbar-navid
-  - Elifnursunger
-  - singh17ashu
-  - byzklknl
-  - Faghihpirayesh
-  - paulghanem
-
-github_organizations:
-  - neu-spiral
-
-repo_description_lines_max: 2
-
-github_repos:
-  - mlpotter/SAWAR
-  - mlpotter/RCS_ATR
-  - CAMBI-tech/BciPy
-```
-
-Note, that all users and public repositories in the Cognitive Science Lab are automatically scraped from the CSL team in the SPIRAL github organization using the `_plugins/github_repos.rb` Ruby script plugin.
+Based on [al-folio](https://github.com/alshedivat/al-folio) (MIT). See `LICENSE`.

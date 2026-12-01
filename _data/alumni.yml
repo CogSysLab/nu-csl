@@ -1,0 +1,357 @@
+# Lab alumni shown on the Team page (/people/).
+# Source: Prof. Erdoğmuş's CV (deniz.sites.northeastern.edu, Apr 2026), Northeastern commencement
+# program (2025), and alumni Google Scholar / personal pages (checked Nov 2026).
+#
+# Fields: name, year (graduation or end year), thesis, coadvisor, now (verified current position)
+# or after (first position after the lab, from the CV, when the current one is not verified),
+# image (file in assets/img/profile_pictures/opt/, without extension), profile (member page URL),
+# url (personal page / LinkedIn / Scholar).
+
+phd:
+  - name: Paul Ghanem
+    year: 2025
+    thesis: "Recursive Methods for Online Machine Learning: Theory and Practice"
+    coadvisor: Alireza Ramezani
+    after: University of Massachusetts Boston
+    image: ghanem_paul
+    profile: /members/ghanem_paul/
+  - name: Razieh Faghihpirayesh
+    image: faghihpirayesh_razieh
+    year: 2025
+    thesis: Advancing Fetal Brain MRI Analysis with Deep Learning
+    coadvisor: Ali Gholipour
+    now: Johnson & Johnson
+    url: https://scholar.google.com/citations?user=lleDOi8AAAAJ
+  - name: Bruna Girvent i Tort
+    year: 2025
+    thesis: "Bridging the Communication Gap: Cost-Effective Brain and Body Interfaces for Assistive Communication"
+    after: Intel
+  - name: Kyle Lockwood
+    year: 2024
+    thesis: Leveraging Submovements for Prediction and Trajectory Planning in Human-Robot Handover
+    coadvisor: Mathew Yarossi
+    now: Postdoctoral Researcher, University of Massachusetts Boston
+    image: KyleLockwood
+    profile: /members/lockwood_kyle/
+  - name: Yunus Bicer
+    year: 2024
+    thesis: "Novel Methods for Electromyographic Hand Gesture Recognition: Expressive Gesture Sets with Minimal Calibration"
+    coadvisor: Mathew Yarossi
+    now: Associate Research Scientist, Northeastern University
+    image: yunusbicer
+    profile: /members/bicer_yunus/
+  - name: Niklas Smedemark-Margulies
+    image: smedemark_niklas
+    year: 2024
+    thesis: Reducing Calibration Effort for Brain-Computer Interfaces
+    now: Director of Bioinformatics Software Engineering, Variantyx
+    url: https://nik-sm.github.io
+  - name: Md Navid Akbar
+    image: akbar_navid
+    year: 2022
+    thesis: "Inference from Brain Imaging: Incorporating Domain Knowledge and Latent Space Modeling"
+    now: Senior Algorithm Engineer, BD
+    url: https://scholar.google.com/citations?user=KzxC_zAAAAAJ
+  - name: Andac Demir
+    image: demir_andac
+    year: 2022
+    thesis: Automated Bayesian Network Exploration for Nuisance-Robust Inference
+    now: Novartis Biomedical Research
+    url: https://scholar.google.com/citations?user=jddpKqUAAAAJ
+  - name: Bahar Azari
+    image: azari_bahar
+    year: 2021
+    thesis: Equivariant Deep Generative Models
+    now: Bosch Center for AI
+    url: https://scholar.google.com/citations?user=MpO6-QsAAAAJ
+  - name: Mo Han
+    year: 2021
+    thesis: Human Grasp Intent Inference and Multimodal Control in Prosthetic Hands
+    now: Autodesk
+    image: mohan
+    profile: /members/han_mo/
+  - name: Berkan Kadioglu
+    image: kadioglu_berkan
+    year: 2021
+    thesis: An Analysis of Algorithms with Discrete Choice Models
+    url: https://www.linkedin.com/in/berkankadioglu/
+  - name: İlkay Yıldız Potter
+    year: 2021
+    thesis: Spectral Ranking Regression
+    coadvisor: Stratis Ioannidis and Jennifer Dy
+    now: Principal Research Scientist, BioSensics
+    image: ilkayyildiz
+    profile: /members/potter_ilkay/
+  - name: M. Veysi Yıldız
+    year: 2021
+    thesis: Interpretable Machine Learning for Retinopathy of Prematurity
+    after: Identifeye Health
+    image: yildiz_veysi
+    profile: /members/yildiz_veysi/
+  - name: Aziz Koçanaoğulları
+    year: 2020
+    thesis: Active Recursive Bayesian Classification (Querying and Stopping) for Event Related Potential Driven Brain Computer Interface Systems
+    now: Analog Devices, Health Solutions
+    image: azizk
+    profile: /members/kocanaogullari_aziz/
+  - name: Peng Tian
+    year: 2020
+    thesis: Learning from Class and Comparison Labels
+    coadvisor: Stratis Ioannidis and Jennifer Dy
+    now: Motorola Solutions
+    image: tian_peng
+    profile: /members/tian_peng/
+  - name: Sezen Yağmur Günay-Önol
+    image: gunay_sezen
+    year: 2020
+    thesis: EMG-based Hand Gesture Recognition in Assistive Robotics
+    now: Scientist, Ultrasound Imaging, Philips
+    url: https://www.linkedin.com/in/syagmurgunay/
+  - name: Ozan Özdenizci
+    year: 2020
+    thesis: "Statistical Learning and Inference in Neural Signal Processing: Applications to Brain Interfaces"
+    now: Assistant Professor, Graz University of Technology
+    image: ozdenizci_ozan
+    profile: /members/ozdenizci_ozan/
+  - name: Yeganeh Marghi
+    year: 2019
+    thesis: Event-driven Signal Model and Active Recursive Intent Estimation for Brain-Computer Interfaces
+    now: Scientist II, Allen Institute
+    image: marghi_yeganeh
+    profile: /members/marghi_yeganeh/
+  - name: Paula González-Navarro
+    image: gonzalez_paula
+    year: 2018
+    thesis: Signal Models for Fusion of Multiple Brain Responses and Context Evidence Sources in EEG-based BCIs
+    now: Senior Data Scientist, Microsoft
+    url: https://www.linkedin.com/in/paulagn/
+  - name: Seyed Sadegh Mohseni Salehi
+    year: 2018
+    thesis: "Intelligent Magnetic Resonance Imaging: Application in Fetal MRI"
+    coadvisor: Ali Gholipour
+    now: Principal Machine Learning Scientist, Overjet
+    image: salehi_sadegh
+    profile: /members/salehi_sadegh/
+  - name: Fernando Quivira
+    year: 2017
+    thesis: Human-in-the-loop Assistive Cyber Physical System Control Using Physiological Signals
+    after: Philips
+    url: https://www.linkedin.com/in/fernando-quivira-0b173a14/
+  - name: Marzieh Haghighi
+    image: haghighi_marzieh
+    year: 2017
+    thesis: EEG-assisted Modulation of Sound Sources in the Auditory Scene
+    now: Broad Institute of MIT and Harvard
+    url: https://www.linkedin.com/in/marzieh-haghighi/
+  - name: Jamshid Sourati
+    year: 2016
+    thesis: Information Theoretic Active Learning in Unsupervised and Supervised Problems
+    coadvisor: Jennifer Dy and Dana Brooks
+    now: Assistant Professor, DePaul University
+    image: sourati_jamshid
+    profile: /members/sourati_jamshid/
+  - name: Matt Higger
+    image: higger_matt
+    year: 2016
+    thesis: Recursive Bayesian Coding for AAC Systems
+    after: Postdoctoral Fellow, Harvard Medical School / Brigham and Women's Hospital
+    url: https://www.linkedin.com/in/matt-higger-37b04aa3/
+  - name: Mohammad (Sina) Moghadamfalahi
+    year: 2016
+    thesis: Language Model Assisted EEG-based Brain Computer Interface for Typing
+    now: Head of Machine Learning and Algorithms, Liminal Sciences
+    url: https://www.linkedin.com/in/mohammad-moghadamfalahi-76a84254/
+  - name: Matineh Shaker
+    year: 2016
+    thesis: Manifold Learning and Unwrapping Using Density Ridges
+    after: Geometric Intelligence
+    url: https://www.linkedin.com/in/matinehshaker/
+  - name: Emre Onuk
+    year: 2016
+    thesis: Bayesian Estimation of Protein Conformation Relative Abundances Using Small Angle X-ray Scattering
+    coadvisor: Dana Brooks
+    after: Postdoc, UCLA Radiation Oncology
+    url: https://www.linkedin.com/in/aemreonuk/
+  - name: Hooman Nezamfar
+    year: 2016
+    thesis: "FlashLife: A Context-Aware Code-VEP based Brain Computer Interface for Daily Life Using EEG Signals"
+    after: CSL postdoc, then Genapsys
+    url: https://www.linkedin.com/in/hnezamfar/
+  - name: Asieh Ahani
+    image: ahani_asieh
+    year: 2016
+    thesis: Icon-based Communication Through a Brain Computer Interface
+    after: Visual IQ
+    url: https://www.linkedin.com/in/asieh-ahani-83772185/
+  - name: Nastaran Ghadar
+    year: 2015
+    thesis: Automatic Recognition of Primate Behaviors and Social Interactions from Videos
+    after: Draper
+    url: https://www.linkedin.com/in/nastaranghadarsmts/
+  - name: Esra Ataer-Cansizoglu
+    image: ataer_esra
+    year: 2015
+    thesis: "Retinal Image Analytics: A Complete Framework from Segmentation to Diagnosis"
+    now: Meta
+    url: https://www.linkedin.com/in/ecansizoglu/
+  - name: Sheng You
+    year: 2014
+    thesis: Automatic Sublingual Microcirculatory Image Analysis and Quantitative Assessment of Disease
+    after: Presage Biosciences
+    url: https://www.linkedin.com/in/shengyou/
+  - name: Umut Orhan
+    year: 2013
+    thesis: "RSVP Keyboard: An EEG Based BCI Typing System with Context Information Fusion"
+    now: Honeywell
+    url: https://scholar.google.com/citations?user=hlyGDtsAAAAJ
+  - name: Tian Lan
+    year: 2011
+    thesis: Feature Extraction, Feature Selection, and Dimensionality Reduction Techniques for Brain Computer Interfaces
+    coadvisor: P. Heeman (OHSU)
+    after: Facebook
+    url: https://www.linkedin.com/in/tian-lan-07933049/
+  - name: Erhan Bas
+    image: bas_erhan
+    year: 2011
+    thesis: Extracting Structural Information on Manifolds from High Dimensional Data and Connectivity Analysis of Curvilinear Structures in 3D Biomedical Images
+    now: GE Healthcare
+    url: https://www.linkedin.com/in/erhanbas/
+  - name: Olexiy Kyrgyzov
+    year: 2010
+    thesis: Non-redundant Tensor Decomposition
+    now: Research Engineer, CEA Saclay
+    url: https://scholar.google.com/citations?user=zFNooowAAAAJ
+  - name: Yonghong (Catherine) Huang
+    image: huang_catherine
+    year: 2010
+    thesis: "Event-related Potentials in Electroencephalography: Characteristics and Single-trial Detection for Rapid Object Search"
+    coadvisor: M. Pavel (OHSU)
+    now: Google
+    url: https://scholar.google.com/citations?user=HnquB1wAAAAJ
+  - name: Umut Ozertem
+    image: ozertem_umut
+    year: 2008
+    thesis: Locally Defined Principal Curves and Surfaces
+    now: Senior Staff Software Engineer, Google
+    url: https://www.linkedin.com/in/umutozertem/
+
+postdoc:
+  - name: Tales Imbiriba
+    image: imbiriba_tales
+    years: until 2023
+    now: Assistant Professor, University of Massachusetts Boston
+    url: https://talesimbiriba.github.io
+  - name: Jordan Theriault
+    image: theriault_jordan
+    years: 2020–2022
+    after: Assistant Professor, Northeastern University
+  - name: Iulian Ilies
+    image: ilies_iulian
+    years: "2021"
+  - name: Sebastian Ruf
+    image: ruf_sebastian
+    years: 2020–2021
+    after: Postdoc, Northeastern University / Roux Institute
+    url: https://scholar.google.com/citations?user=YzLaePsAAAAJ
+  - name: Sumientra Rampersad
+    image: rampersad_sumientra
+    years: 2014–2019
+    now: Assistant Professor of Physics, University of Massachusetts Boston
+    url: https://www.linkedin.com/in/rampersad/
+  - name: James (Zephy) McKanna
+    image: mckanna_zephy
+    years: 2014–2017
+    after: Wayfair
+    url: https://www.linkedin.com/in/james-zephy-mckanna/
+  - name: Jamshid Sourati
+    image: sourati_jamshid
+    years: "2017"
+    now: Assistant Professor, DePaul University
+    url: https://jsourati.github.io/
+  - name: Hooman Nezamfar
+    years: 2016–2017
+    after: Genapsys
+    url: https://www.linkedin.com/in/hnezamfar/
+  - name: Barış Fidaner
+    years: "2016"
+    url: https://www.linkedin.com/in/barisfidaner/
+  - name: Devrim Kaba
+    years: "2014"
+    after: GE Research
+    url: https://www.linkedin.com/in/mdkaba/
+  - name: Murat Akçakaya
+    image: akcakaya_murat
+    years: 2012–2014
+    now: Professor of Electrical Engineering, University of Pittsburgh
+    url: https://www.linkedin.com/in/murat-akcakaya-667b2816/
+  - name: Umut Orhan
+    now: Honeywell
+    url: https://scholar.google.com/citations?user=hlyGDtsAAAAJ
+  - name: Yonghong (Catherine) Huang
+    image: huang_catherine
+    now: Google
+    url: https://scholar.google.com/citations?user=HnquB1wAAAAJ
+
+ms:
+  - { name: Aisheng Guo, year: 2019, thesis: Channel Selection in EMG-based Hand Gesture Estimation }
+  - { name: Alan Haghy, year: 2016, thesis: "RSVP Keyboard: Comparison of Emotiv EEG and g.Tec g.USBamp Amplifier" }
+  - { name: Golnaz Eftekhari, year: 2015, thesis: Adaptive BCI-Controller for Dynamic Systems }
+  - { name: Haofu Liao, year: 2014, thesis: High Performance Kernel Smoothing Library For Biomedical Imaging }
+  - { name: Athena Nouhi, year: 2013, thesis: Detecting Skin Conductance Responses and Artifacts in Electrodermal Activity Signal to Predict Stereotypical Behaviors in Individuals with Autism }
+  - { name: Chen Yang, year: 2012, thesis: Constrained Optimization of Arterial Blood Dynamics Models to Predict Arterial Input Function and Tissue/Tumor Classification Using Dynamic Contrast Enhanced MRI }
+  - { name: Ang Li, year: 2012, thesis: On-line Adaptation of Regularized Quadratic Discriminant for ERP-based BCI Systems }
+  - { name: Tanarat Dityam, year: 2011, thesis: Cognitive Load Estimation Using EEG }
+  - { name: Sandeep Padmakumar, year: 2011, thesis: Tracking of Objects in Video Using the Kalman Filter }
+  - { name: Wei-Hsuan Liao, year: 2011, thesis: A Method to Improve EEG Signal Classification Accuracy in BCI }
+  - { name: Nikhila Srikanth, year: 2011, thesis: Efficient Implementation of Principal Curve Tracing }
+  - { name: Dandan Hou, year: 2011, thesis: "3D Image Segmentation: Seeded Region Growing and Hybrid Level Set Algorithms" }
+  - { name: Kartik Pasupathy, year: 2010, thesis: Tracing Axons and Neural Dendritic Trees in Confocal Microscopy Image Stacks }
+  - { name: Joseph Bailey, year: 2009, thesis: Artifact Filtering Methods for Improved P300 ERP Detection }
+  - { name: Ala Mullangi, year: 2009, thesis: Constrained Clustering for Content-based Image Retrieval }
+  - { name: Prasanjit Mondal, year: 2009, thesis: Constrained Clustering for Image Segmentation }
+  - { name: Burkay Dorter, year: 2008, thesis: Principal Curve Approach to Post-nonlinear Blind Source Separation with Sparse Sources }
+  - { name: Dharanish Kedarisetti }
+
+# Undergraduate and pre-college researchers (source: deniz.sites.northeastern.edu/our-team/, checked Nov 2026).
+capstone:
+  - { year: 2020, names: "Zachary Bauer, James Elliott, Mariette Sergios, Melis Tirhi, Nicole Wynee" }
+  - { year: 2018, names: "Amaresh Emani, Michael Rossi Santomauro, Alexander Embry, Anthony Montuoro" }
+  - { year: 2016, names: "Jenna Czeck, Harrison Dimmig, Filmon Elias, Gen Ohta, Francesca Sally, Eric Tseng" }
+  - { year: 2016, names: "Gerald LaMountain, Yinyin Ye, Henry Yan, Yufeng Wang" }
+  - { year: 2015, names: "James McLean, Sam Rendall, Laurel McCallister, Gina Spiri, Wyatt Bertorelli" }
+  - { year: 2015, names: "An Khang Vo, Ayumu Oda, Boris Mataev, Daniel Song, Daniel Thompson, Zachary Berry" }
+  - { year: 2011, names: "Pedro Lopes, Basel Magfory, James Barron, Mohamed Kante, Nick Aquino, Rishi Faldu" }
+  - { year: 2011, names: "Barry Briggs, Dana Lopes, Thayne Henry, Sam Bennett, Shane Mulkerrin" }
+  - { year: 2011, names: "Anthony DiPasquale, Jeremy Egan, Brian Nelson, Huy Tran, Jason Turcotte, Frank Vieira" }
+  - { year: 2011, names: "Nathaniel Kaye, Hamilton Kibbe, Boris Lippeve, Kyle Mueller, Michael Nedoroscik, Rafael Perez" }
+  - { year: 2010, names: "Saumitro Dasgupta, Mike Fanton, Jonathan Pham, Mike Willard" }
+
+reu:
+  - { year: 2020, names: "Deanna Prochnau, Jaiden Cruger, Jeffrey Weintraub, Sreekar Chilakapati, Spencer Jacobs-Skolis" }
+  - { year: 2019, names: "Ceyda Tekalp, Deana Prochnau, Evelyn D’Elia, Jeffrey Weintraub, Spencer Jacobs-Skolis, Zachary Bauer" }
+  - { year: 2018, names: "Deana Prochnau, Evelyn D’Elia, Noel Prince, Spencer Jacobs-Skolik" }
+  - { year: 2017, names: "Alex Piers, Chris Babroski, David Howie, Michael Harris" }
+  - { year: 2016, names: "Alex Piers, Chris Babroski, Harrison Dimmig, James McLean, Mark Higger, Michael Harris, Tom Hoang" }
+  - { year: 2015, names: "James McLean, Harrison Dimmig, Mark Higger, Saleem Karamali, Tom Hoang" }
+  - { year: 2014, names: "Daniel Song, Gerald LaMountain, Marilyn Mauclaire" }
+  - { year: 2013, names: "Aaron Harlap, Cassandra Buzby, Jonathan Archbold, Luchen Zhang, Marc Thomas, Richard Zhao, Tushar Swamy, Zhen Hang Jiang" }
+  - { year: 2012, names: "Antonio Rufo, James McLean, Jonathan Archbold, Rhodesherdeline Limage, Robert St. Denis" }
+  - { year: 2011, names: "Gary Wong" }
+  - { year: 2010, names: "Daniel Kern, Gregory Shimonov, Mike Kasparian" }
+  - { year: 2007, names: "Arda Ozertem" }
+  - { year: 2006, names: "Arda Ozertem" }
+
+k12:
+  - { year: 2019, names: "Brian Ramos", note: "Science fair project with John Menkens, East Boston High School (top 5 in MA for the Intel Science Fair)" }
+  - { year: 2018, names: "Ooviya Sathiyamoorthy", note: "Science fair project with John Menkens, East Boston High School" }
+  - { year: 2018, names: "Ciarra Coston, Eren Gulbas", note: "Summer interns" }
+  - { year: 2015, names: "Katie Bradford, Jacob Farnham", note: "Summer interns" }
+  - { year: 2014, names: "Kun Yi Li, Eric Lehman", note: "Summer interns" }
+  - { year: 2013, names: "Rachel Guen, Laura Bergemann; RET teacher Kurt Lichtenwald (Gloucester HS)", note: "Summer interns" }
+  - { year: 2012, names: "Amy Schmitt, John Shen; RET teachers Michael Hirsh (Needham HS), Dan Smalley (John D. O’Bryant HS)", note: "Summer interns" }
+  - { year: 2011, names: "Christopher Kaffine, Connor Myers, Yuanchen Zhang; RET teacher Dan Smalley (John D. O’Bryant HS)", note: "Summer interns" }
+  - { year: 2010, names: "Reem Alami, Jevon Yu; RET teachers Paul Marques, Thomas Picanco", note: "Summer interns" }
+  - { year: 2009, names: "Shweta Kitchloo, Parthiv Patel; RET teachers Nora Linskey, Thomas Picanco", note: "Summer interns" }
+  - { year: 2008, names: "Kenneth Qian", note: "Saturday Academy apprenticeship" }
+  - { year: 2007, names: "Hanna Choi", note: "Saturday Academy apprenticeship" }
+  - { year: 2006, names: "William Fan, Edward Nguyen", note: "Science fair project (3rd place, Intel International Science Fair)" }

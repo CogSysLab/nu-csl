@@ -1,3 +1,15 @@
+# Configuration for the Code page (/repositories/).
+#
+# At build time _plugins/github_repos.rb reads this file, fetches metadata from
+# the GitHub API (using GITHUB_TOKEN when set) and exposes the result as
+# site.data.code = { repos: [...], users: [...], generated_at: ... }.
+# Anything that cannot be fetched falls back to _data/repo_cache.json, which you
+# can refresh with:  python bin/update_repo_cache.py
+#
+# Keep this file simple (top-level keys, "- item" lists, one nested map) so the
+# helper script can read it without PyYAML.
+
+# GitHub profiles shown on the page.
 github_users:
   - Yunusbcr
   - mlpotter
@@ -13,10 +25,66 @@ github_users:
 github_organizations:
   - neu-spiral
 
-repo_description_lines_max: 2
+# Public repositories of this GitHub team are added automatically.
+# (Reading a team's repositories needs a token with org read access; if it is
+# unavailable the cached list is used instead.)
+github_team:
+  org: neu-spiral
+  slug: csl
 
+# Repositories always shown (owner/name). Archived repositories are only shown
+# when listed here.
 github_repos:
-  - mlpotter/SAWAR
-  - mlpotter/RCS_ATR
+  # Lab members' paper code
+  - neu-spiral/SAWAR
+  - neu-spiral/RCS_ATR
+  - neu-spiral/OptimalTrackingAndControl
   - CAMBI-tech/BciPy
-  - mlpotter/OptimalTrackingAndControl
+  # Paper code hosted on lab members' personal accounts
+  - ahmetdemirkayaee/Deep-Active-Learning-with-Semidefinite-Embedding-for-Batch-Sampling
+  - Faghihpirayesh/fetal-brain-extraction
+  - Faghihpirayesh/E2MIP_Challenge_FetalBrainSegmentation
+  - paulghanem/BLADDER
+  - paulghanem/Recursive_NODE
+  - paulghanem/IRL_Radar
+  - singh17ashu/Inv-Senet-Invariant-Self-Expression-Network
+  - singh17ashu/Path-JEPA
+  - akbar-navid/mriStitchMask
+  # Public repositories of the neu-spiral/csl team
+  - neu-spiral/MarkovType
+  - neu-spiral/SSplain
+  - neu-spiral/ActiveLearningGP-TMSMapping
+  - neu-spiral/DeepSpectralRanking
+  - neu-spiral/ClassificationAndComparisonViaNeuralNetworks
+  - neu-spiral/Discovery-Cluster
+  - neu-spiral/SPIRAL-Handbook
+  # BCI / EEG / EMG
+  - neu-spiral/Robust-Fusion-of-c-VEP-and-Gaze-Dataset
+  - neu-spiral/eeg_signal_model
+  - neu-spiral/Active-RBI
+  - neu-spiral/emg-feedback-user-training
+  - neu-spiral/multi-label-emg
+  - neu-spiral/Epileptogenesis
+  # TMS
+  - neu-spiral/TMS-EMG
+  - neu-spiral/TMSArtifactRemovalWithQuasiRNN
+  # Retinopathy of prematurity (ROP) / medical imaging
+  - neu-spiral/ROP_UNetSeg_Comparison
+  - neu-spiral/SeverityScoreForROP
+  - neu-spiral/iROPASSISTPackage
+  - neu-spiral/TCF
+  # Dynamics, learning and active learning
+  - neu-spiral/Hybrid-ODE-NN
+  - neu-spiral/RTS_Physics_NN_Hybrid_Dynamics
+  - neu-spiral/DMLEforAL
+  - neu-spiral/EquiGenDyna
+
+# Lab guides / documentation (shown in a separate "Lab resources" group on the Code page).
+resource_repos:
+  - neu-spiral/Discovery-Cluster
+  - neu-spiral/SPIRAL-Handbook
+
+# Repositories never shown (owner/name), even if the team includes them.
+exclude_repos: []
+
+repo_description_lines_max: 2

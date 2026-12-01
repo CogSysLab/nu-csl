@@ -1,27 +1,5 @@
 ---
-# Only the main Sass file needs front matter (the dashes are enough)
+# Same styles as the inlined <style> block in _includes/head.liquid (kept for external use).
 ---
 @charset "utf-8";
-
-// Dimensions
-$max-content-width: {{ site.max_width }};
-
-// Consider inlining critical CSS for above-the-fold content in your HTML <head> for better performance.
-
-@import
-  "variables",
-  "themes",
-  "layout",
-  "base",
-  "profile",
-  "distill",
-  "tabs",
-  "typograms",
-  "font-awesome/fontawesome",
-  // "font-awesome/brands",
-  // "font-awesome/solid",
-  // "font-awesome/regular",
-  "tabler-icons/tabler-icons.scss",
-  "tabler-icons/tabler-icons-filled.scss",
-  "tabler-icons/tabler-icons-outline.scss"
-;
+{% include styles.scss %}

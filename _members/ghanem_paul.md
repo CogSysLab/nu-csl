@@ -3,6 +3,8 @@ layout: about
 inline: false
 group: Alumni
 group_rank: 4
+years: PhD 2025
+coadvisor: "Alireza Ramezani"
 
 title: Paul Ghanem
 description: Profile of Paul Ghanem, PhD Candidate at Cognitive Systems Lab
@@ -14,7 +16,6 @@ teaser: >
   Biological systems, Robots and Audio systems.
 profile:
   name: Paul Ghanem
-  position: (coadvised with Alireza Ramezani)
   align: right
   image: profile_pictures/ghanem_paul.png
   email: ghanem.p@northeastern.edu

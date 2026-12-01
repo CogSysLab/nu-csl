@@ -1,0 +1,16 @@
+{%- assign a = include.a -%}
+{%- if a.profile -%}{%- assign alink = a.profile | relative_url -%}{%- elsif a.url -%}{%- assign alink = a.url -%}{%- else -%}{%- assign alink = nil -%}{%- endif -%}
+<div class="alumni-row" data-search="{{ a.name | downcase }} {{ a.year }} {{ a.years }} {{ a.thesis | downcase | escape }} {{ a.now | downcase }} {{ a.after | downcase }}">
+  {% if a.image %}
+    <img src="{{ '/assets/img/profile_pictures/opt/' | append: a.image | append: '.webp' | relative_url }}" alt="" width="52" height="52" loading="lazy" decoding="async">
+  {% else %}
+    {% assign parts = a.name | split: ' ' %}
+    <span class="initials" aria-hidden="true">{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}</span>
+  {% endif %}
+  <div>
+    <div class="name">{% if alink %}<a href="{{ alink }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}</div>
+    <div class="deg">{{ include.label }}{% if a.year %} · {{ a.year }}{% endif %}{% if a.years %} · {{ a.years }}{% endif %}{% if a.coadvisor %} · co-advised with {{ a.coadvisor }}{% endif %}</div>
+  </div>
+  <div class="now">{% if a.now %}{{ a.now }}{% elsif a.after %}<span class="muted">After CSL:</span> {{ a.after }}{% endif %}</div>
+  <div class="thesis">{% if a.thesis %}“{{ a.thesis }}”{% endif %}</div>
+</div>

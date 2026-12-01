@@ -9,17 +9,33 @@
           360 Huntington Ave, Boston, MA 02115
         </p>
         <div class="socials" style="margin-left:-8px">
-          {% if site.scholar_userid %}<a href="https://scholar.google.com/citations?user={{ site.scholar_userid | split: '&' | first }}" title="Google Scholar">{% include icon.liquid name="scholar" label="Google Scholar" %}</a>{% endif %}
-          {% if site.github_username %}<a href="https://github.com/{{ site.github_username }}" title="GitHub">{% include icon.liquid name="github" label="GitHub" %}</a>{% endif %}
-          {% if site.linkedin_username %}<a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" title="LinkedIn">{% include icon.liquid name="linkedin" label="LinkedIn" %}</a>{% endif %}
-          {% if site.youtube_id %}<a href="https://www.youtube.com/@{{ site.youtube_id }}" title="YouTube">{% include icon.liquid name="youtube" label="YouTube" %}</a>{% endif %}
+          {% if site.scholar_userid -%}
+            <a href="https://scholar.google.com/citations?user={{ site.scholar_userid | split: '&' | first }}" title="Google Scholar">
+              {%- include icon.liquid name="scholar" label="Google Scholar" -%}
+            </a>
+          {%- endif %}
+          {% if site.github_username -%}
+            <a href="https://github.com/{{ site.github_username }}" title="GitHub">{% include icon.liquid name="github" label="GitHub" %}</a>
+          {%- endif %}
+          {% if site.linkedin_username -%}
+            <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" title="LinkedIn">
+              {%- include icon.liquid name="linkedin" label="LinkedIn" -%}
+            </a>
+          {%- endif %}
+          {% if site.youtube_id -%}
+            <a href="https://www.youtube.com/@{{ site.youtube_id }}" title="YouTube">{% include icon.liquid name="youtube" label="YouTube" %}</a>
+          {%- endif %}
         </div>
       </div>
       <div>
         <p class="footer-h">Explore</p>
         <ul>
           {% assign sorted_pages = site.pages | where: 'nav', true | sort: 'nav_order' %}
-          {% for p in sorted_pages %}<li><a href="{{ p.url | relative_url }}">{{ p.nav_title | default: p.title }}</a></li>{% endfor %}
+          {% for p in sorted_pages %}
+            <li>
+              <a href="{{ p.url | relative_url }}">{{ p.nav_title | default: p.title }}</a>
+            </li>
+          {% endfor %}
         </ul>
       </div>
       <div>
@@ -33,7 +49,10 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; {{ site.time | date: '%Y' }} {{ site.title }}, Northeastern University.</span>
+      <span
+        >&copy; {{ site.time | date: '%Y' }}
+        {{ site.title }}, Northeastern University.</span
+      >
       <span>Built with Jekyll · <a href="https://github.com/CogSysLab/nu-csl">Source</a></span>
     </div>
   </div>

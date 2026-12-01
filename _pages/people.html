@@ -11,104 +11,137 @@ hero_text: Engineers, scientists and clinicians-in-training working on brain and
 hero_image: /assets/img/header/teambackground.webp
 ---
 
-{%- assign current = site.members | where_exp: 'm', 'm.group != "Alumni"' | where_exp: 'm', 'm.hidden != true' -%}
-{%- assign groups = current | sort: 'group_rank' | map: 'group' | uniq -%}
+{%- assign current = site.members | where_exp: 'm', 'm.group != "Alumni"' | where_exp: 'm', 'm.hidden != true' -%} {%- assign groups = current | sort:
+'group_rank' | map: 'group' | uniq -%} {% for group in groups %} {%- assign members = current | where: 'group', group | sort: 'lastname' -%}
+<section class="team-group">
+  <h2>{{ group }} <span class="count">{{ members.size }}</span></h2>
 
-{% for group in groups %}
-  {%- assign members = current | where: 'group', group | sort: 'lastname' -%}
-  <section class="team-group">
-    <h2>{{ group }} <span class="count">{{ members.size }}</span></h2>
-
-    {% if group == 'Faculty' %}
-      {% for m in members %}
-        {% assign img_base = m.profile.image | split: '/' | last | split: '.' | first %}
-        <div class="card pi-card">
-          <a href="{{ m.url | relative_url }}"><img src="{{ '/assets/img/profile_pictures/opt/' | append: img_base | append: '.webp' | relative_url }}" alt="{{ m.profile.name }}" width="160" height="160" decoding="async"></a>
+  {% if group == 'Faculty' %} {% for m in members %} {% assign img_base = m.profile.image | split: '/' | last | split: '.' | first %}
+  <div class="card pi-card">
+    <a href="{{ m.url | relative_url }}"
+      ><img
+        src="{{ '/assets/img/profile_pictures/opt/' | append: img_base | append: '.webp' | relative_url }}"
+        alt="{{ m.profile.name }}"
+        width="160"
+        height="160"
+        decoding="async"
+    /></a>
+    <div>
+      <h3><a href="{{ m.url | relative_url }}" style="color: inherit">{{ m.profile.name }}</a></h3>
+      <p class="role" style="color: var(--red); font-weight: 650; margin: 0 0 8px">{{ m.profile.position }}</p>
+      <p class="card-text">{{ m.teaser | strip_newlines }}</p>
+      {% include member_links.liquid p=m.profile %}
+    </div>
+  </div>
+  {% endfor %} {% else %}
+  <div class="grid grid-3">
+    {% for m in members %} {% assign img_base = m.profile.image | split: '/' | last | split: '.' | first %}
+    <article class="card person hoverable">
+      <div class="card-body">
+        <div class="person-top">
+          <a href="{{ m.url | relative_url }}" tabindex="-1" aria-hidden="true"
+            >{% if m.profile.image %}<img
+              class="avatar"
+              src="{{ '/assets/img/profile_pictures/opt/' | append: img_base | append: '.webp' | relative_url }}"
+              alt=""
+              width="84"
+              height="84"
+              loading="lazy"
+              decoding="async"
+            />{% else %}{% assign parts = m.profile.name | split: ' ' %}<span class="avatar initials-avatar"
+              >{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}</span
+            >{% endif %}</a
+          >
           <div>
-            <h3><a href="{{ m.url | relative_url }}" style="color:inherit">{{ m.profile.name }}</a></h3>
-            <p class="role" style="color:var(--red);font-weight:650;margin:0 0 8px">{{ m.profile.position }}</p>
-            <p class="card-text">{{ m.teaser | strip_newlines }}</p>
-            {% include member_links.liquid p=m.profile %}
+            <h3><a href="{{ m.url | relative_url }}">{{ m.profile.name }}</a></h3>
+            <div class="role">{{ m.profile.role | default: m.profile.position | default: group }}</div>
+            {% if m.coadvisor %}
+            <div class="coadv">Co-advised with {{ m.coadvisor }}</div>
+            {% endif %}
           </div>
         </div>
-      {% endfor %}
-    {% else %}
-      <div class="grid grid-3">
-        {% for m in members %}
-          {% assign img_base = m.profile.image | split: '/' | last | split: '.' | first %}
-          <article class="card person hoverable">
-            <div class="card-body">
-              <div class="person-top">
-                <a href="{{ m.url | relative_url }}" tabindex="-1" aria-hidden="true">{% if m.profile.image %}<img class="avatar" src="{{ '/assets/img/profile_pictures/opt/' | append: img_base | append: '.webp' | relative_url }}" alt="" width="84" height="84" loading="lazy" decoding="async">{% else %}{% assign parts = m.profile.name | split: ' ' %}<span class="avatar initials-avatar">{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}</span>{% endif %}</a>
-                <div>
-                  <h3><a href="{{ m.url | relative_url }}">{{ m.profile.name }}</a></h3>
-                  <div class="role">{{ m.profile.role | default: m.profile.position | default: group }}</div>
-                  {% if m.coadvisor %}<div class="coadv">Co-advised with {{ m.coadvisor }}</div>{% endif %}
-                </div>
-              </div>
-              {% if m.teaser %}<p class="card-text clamp-4">{{ m.teaser | strip_newlines }}</p>{% endif %}
-              {% include member_links.liquid p=m.profile %}
-            </div>
-          </article>
-        {% endfor %}
+        {% if m.teaser %}
+        <p class="card-text clamp-4">{{ m.teaser | strip_newlines }}</p>
+        {% endif %} {% include member_links.liquid p=m.profile %}
       </div>
-    {% endif %}
-  </section>
-{% endfor %}
-
-{%- assign phd_alumni = site.data.alumni.phd | sort: 'year' | reverse -%}
-{%- assign postdoc_alumni = site.data.alumni.postdoc -%}
-{%- assign ms_alumni = site.data.alumni.ms | sort: 'year' | reverse -%}
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endfor %} {%- assign phd_alumni = site.data.alumni.phd | sort: 'year' | reverse -%} {%- assign postdoc_alumni = site.data.alumni.postdoc -%} {%-
+assign ms_alumni = site.data.alumni.ms | sort: 'year' | reverse -%}
 
 <section class="team-group" id="alumni">
   <h2>PhD Alumni <span class="count">{{ phd_alumni.size }}</span></h2>
-  <p class="muted" style="margin-top:-8px">Doctoral graduates advised by Prof. Erdoğmuş at Northeastern University and Oregon Health &amp; Science University, with their dissertations and where they went next.</p>
+  <p class="muted" style="margin-top: -8px">
+    Doctoral graduates advised by Prof. Erdoğmuş at Northeastern University and Oregon Health &amp; Science University, with their dissertations and
+    where they went next.
+  </p>
   <div class="toolbar">
     <label for="alumni-search" class="sr-only">Search alumni</label>
-    <input id="alumni-search" class="search-input" type="search" placeholder="Search alumni by name, topic, year or employer…" data-filter="#alumni-list" data-filter-items=".alumni-row" data-filter-empty="#alumni-empty" autocomplete="off">
+    <input
+      id="alumni-search"
+      class="search-input"
+      type="search"
+      placeholder="Search alumni by name, topic, year or employer…"
+      data-filter="#alumni-list"
+      data-filter-items=".alumni-row"
+      data-filter-empty="#alumni-empty"
+      autocomplete="off"
+    />
   </div>
-  <div class="alumni-table" id="alumni-list">
-    {% for a in phd_alumni %}{% include alumni_row.liquid a=a label='PhD' %}{% endfor %}
-  </div>
+  <div class="alumni-table" id="alumni-list">{% for a in phd_alumni %}{% include alumni_row.liquid a=a label='PhD' %}{% endfor %}</div>
   <p class="empty-state" id="alumni-empty" hidden>No alumni match your search.</p>
 </section>
 
 <section class="team-group" id="postdoc-alumni">
   <h2>Former Postdocs &amp; Research Scientists <span class="count">{{ postdoc_alumni.size }}</span></h2>
-  <div class="alumni-table">
-    {% for a in postdoc_alumni %}{% include alumni_row.liquid a=a label='Postdoc' %}{% endfor %}
-  </div>
+  <div class="alumni-table">{% for a in postdoc_alumni %}{% include alumni_row.liquid a=a label='Postdoc' %}{% endfor %}</div>
 </section>
 
 <section class="team-group" id="ms-alumni">
-  <details class="card" style="padding:4px 20px">
-    <summary style="cursor:pointer;padding:14px 0;font-weight:700;font-size:1.1rem">Master's thesis &amp; project alumni ({{ ms_alumni.size }})</summary>
+  <details class="card" style="padding: 4px 20px">
+    <summary style="cursor: pointer; padding: 14px 0; font-weight: 700; font-size: 1.1rem">
+      Master's thesis &amp; project alumni ({{ ms_alumni.size }})
+    </summary>
     <ul class="ms-list">
-      {% for a in ms_alumni %}<li><b>{{ a.name }}</b>{% if a.year %} <span class="muted">· {{ a.year }}</span>{% endif %}{% if a.thesis %}<br><span class="thesis">“{{ a.thesis }}”</span>{% endif %}</li>{% endfor %}
+      {% for a in ms_alumni %}
+      <li>
+        <b>{{ a.name }}</b>{% if a.year %} <span class="muted">· {{ a.year }}</span>{% endif %}{% if a.thesis %}<br /><span class="thesis"
+          >“{{ a.thesis }}”</span
+        >{% endif %}
+      </li>
+      {% endfor %}
     </ul>
   </details>
 </section>
 
-{%- assign ug_groups = "capstone|Senior capstone teams,reu|REU (Research Experiences for Undergraduates) students,k12|High-school interns and RET teachers" | split: ',' -%}
-{% for g in ug_groups %}
-  {%- assign g_key = g | split: '|' | first -%}
-  {%- assign g_title = g | split: '|' | last -%}
-  {%- assign g_list = site.data.alumni[g_key] -%}
-  {% if g_list.size > 0 %}
-  <section class="team-group" style="margin-top:-12px">
-    <details class="card" style="padding:4px 20px">
-      <summary style="cursor:pointer;padding:14px 0;font-weight:700;font-size:1.1rem">{{ g_title }} ({{ g_list.size }} {% if g_key == 'capstone' %}teams{% else %}cohorts{% endif %})</summary>
-      <ul class="ms-list">
-        {% for a in g_list %}<li><b>{{ a.year }}</b> <span class="muted">·</span> {{ a.names }}{% if a.note %}<br><span class="thesis">{{ a.note }}</span>{% endif %}</li>{% endfor %}
-      </ul>
-    </details>
-  </section>
-  {% endif %}
-{% endfor %}
+{%- assign ug_groups = "capstone|Senior capstone teams,reu|REU (Research Experiences for Undergraduates) students,k12|High-school interns and RET
+teachers" | split: ',' -%} {% for g in ug_groups %} {%- assign g_key = g | split: '|' | first -%} {%- assign g_title = g | split: '|' | last -%} {%-
+assign g_list = site.data.alumni[g_key] -%} {% if g_list.size > 0 %}
+<section class="team-group" style="margin-top: -12px">
+  <details class="card" style="padding: 4px 20px">
+    <summary style="cursor: pointer; padding: 14px 0; font-weight: 700; font-size: 1.1rem">
+      {{ g_title }} ({{ g_list.size }} {% if g_key == 'capstone' %}teams{% else %}cohorts{% endif %})
+    </summary>
+    <ul class="ms-list">
+      {% for a in g_list %}
+      <li><b>{{ a.year }}</b> <span class="muted">·</span> {{ a.names }}{% if a.note %}<br /><span class="thesis">{{ a.note }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </details>
+</section>
+{% endif %} {% endfor %}
 
-<section class="section" style="padding-bottom:0">
-  <div class="card" style="padding:24px 26px">
-    <h2 style="margin:0 0 6px;font-size:1.25rem">Join the lab</h2>
-    <p class="card-text">We are always interested in motivated students and postdocs with backgrounds in signal processing, machine learning, neuroscience or controls. Prospective PhD students should apply to the <a href="https://ece.northeastern.edu/academics/graduate/">Northeastern ECE graduate program</a> and mention the Cognitive Systems Lab in their statement.</p>
+<section class="section" style="padding-bottom: 0">
+  <div class="card" style="padding: 24px 26px">
+    <h2 style="margin: 0 0 6px; font-size: 1.25rem">Join the lab</h2>
+    <p class="card-text">
+      We are always interested in motivated students and postdocs with backgrounds in signal processing, machine learning, neuroscience or controls.
+      Prospective PhD students should apply to the
+      <a href="https://ece.northeastern.edu/academics/graduate/">Northeastern ECE graduate program</a> and mention the Cognitive Systems Lab in their
+      statement.
+    </p>
   </div>
 </section>

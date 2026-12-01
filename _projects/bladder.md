@@ -14,6 +14,6 @@ code: "https://github.com/neu-spiral/Hybrid-ODE-NN"
 img: "/assets/img/projects/Bladder/BLADDER.jpg"
 ---
 
-*Biomechanistic Learning Augmentation with Deep Differential Equation Representations* (BLADDER) began as an NIH SPARC project and continues as an NIDDK R01. The team, led by Zachary Danziger, combines existing mechanistic models of lower urinary tract components with deep recurrent networks and neural ODEs to obtain a single, system-level dynamic model of the organ, covering bladder filling, voiding and involuntary reflex control.
+_Biomechanistic Learning Augmentation with Deep Differential Equation Representations_ (BLADDER) began as an NIH SPARC project and continues as an NIDDK R01. The team, led by Zachary Danziger, combines existing mechanistic models of lower urinary tract components with deep recurrent networks and neural ODEs to obtain a single, system-level dynamic model of the organ, covering bladder filling, voiding and involuntary reflex control.
 
 The goal is to predict, and ultimately optimize, how peripheral neuromodulation affects the lower urinary tract, using SPARC cat data, public rat data and new experiments. CSL develops the hybrid ODE–neural network modeling and estimation methods, including approaches for physiological systems whose states are only partially observed.

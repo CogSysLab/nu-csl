@@ -8,7 +8,9 @@
 
 <!-- The whole stylesheet is small (~6 KB gzipped), so it is inlined: no render-blocking CSS request on first paint -->
 {%- capture site_css -%}{% include styles.scss %}{%- endcapture -%}
-<style>{{ site_css | scssify }}</style>
+<style>
+  {{ site_css | scssify }}
+</style>
 
 {% assign preload_hero = page.hero_image | default: page.hero_bg %}
 {% if preload_hero %}

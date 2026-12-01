@@ -297,8 +297,16 @@ ms:
   - { name: Alan Haghy, year: 2016, thesis: "RSVP Keyboard: Comparison of Emotiv EEG and g.Tec g.USBamp Amplifier" }
   - { name: Golnaz Eftekhari, year: 2015, thesis: Adaptive BCI-Controller for Dynamic Systems }
   - { name: Haofu Liao, year: 2014, thesis: High Performance Kernel Smoothing Library For Biomedical Imaging }
-  - { name: Athena Nouhi, year: 2013, thesis: Detecting Skin Conductance Responses and Artifacts in Electrodermal Activity Signal to Predict Stereotypical Behaviors in Individuals with Autism }
-  - { name: Chen Yang, year: 2012, thesis: Constrained Optimization of Arterial Blood Dynamics Models to Predict Arterial Input Function and Tissue/Tumor Classification Using Dynamic Contrast Enhanced MRI }
+  - {
+      name: Athena Nouhi,
+      year: 2013,
+      thesis: Detecting Skin Conductance Responses and Artifacts in Electrodermal Activity Signal to Predict Stereotypical Behaviors in Individuals with Autism,
+    }
+  - {
+      name: Chen Yang,
+      year: 2012,
+      thesis: Constrained Optimization of Arterial Blood Dynamics Models to Predict Arterial Input Function and Tissue/Tumor Classification Using Dynamic Contrast Enhanced MRI,
+    }
   - { name: Ang Li, year: 2012, thesis: On-line Adaptation of Regularized Quadratic Discriminant for ERP-based BCI Systems }
   - { name: Tanarat Dityam, year: 2011, thesis: Cognitive Load Estimation Using EEG }
   - { name: Sandeep Padmakumar, year: 2011, thesis: Tracking of Objects in Video Using the Kalman Filter }
@@ -342,13 +350,21 @@ reu:
   - { year: 2006, names: "Arda Ozertem" }
 
 k12:
-  - { year: 2019, names: "Brian Ramos", note: "Science fair project with John Menkens, East Boston High School (top 5 in MA for the Intel Science Fair)" }
+  - {
+      year: 2019,
+      names: "Brian Ramos",
+      note: "Science fair project with John Menkens, East Boston High School (top 5 in MA for the Intel Science Fair)",
+    }
   - { year: 2018, names: "Ooviya Sathiyamoorthy", note: "Science fair project with John Menkens, East Boston High School" }
   - { year: 2018, names: "Ciarra Coston, Eren Gulbas", note: "Summer interns" }
   - { year: 2015, names: "Katie Bradford, Jacob Farnham", note: "Summer interns" }
   - { year: 2014, names: "Kun Yi Li, Eric Lehman", note: "Summer interns" }
   - { year: 2013, names: "Rachel Guen, Laura Bergemann; RET teacher Kurt Lichtenwald (Gloucester HS)", note: "Summer interns" }
-  - { year: 2012, names: "Amy Schmitt, John Shen; RET teachers Michael Hirsh (Needham HS), Dan Smalley (John D. O’Bryant HS)", note: "Summer interns" }
+  - {
+      year: 2012,
+      names: "Amy Schmitt, John Shen; RET teachers Michael Hirsh (Needham HS), Dan Smalley (John D. O’Bryant HS)",
+      note: "Summer interns",
+    }
   - { year: 2011, names: "Christopher Kaffine, Connor Myers, Yuanchen Zhang; RET teacher Dan Smalley (John D. O’Bryant HS)", note: "Summer interns" }
   - { year: 2010, names: "Reem Alami, Jevon Yu; RET teachers Paul Marques, Thomas Picanco", note: "Summer interns" }
   - { year: 2009, names: "Shweta Kitchloo, Parthiv Patel; RET teachers Nora Linskey, Thomas Picanco", note: "Summer interns" }

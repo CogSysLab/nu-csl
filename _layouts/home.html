@@ -1,10 +1,10 @@
 ---
 layout: default
 ---
-{%- assign current_members = site.members | where_exp: 'm', 'm.group != "Alumni"' | where_exp: 'm', 'm.hidden != true' -%}
-{%- assign alumni_count = site.data.alumni.phd.size | plus: site.data.alumni.postdoc.size -%}
-{%- assign active_projects = site.projects | where: 'status', 'active' -%}
-{%- assign hero_base = page.hero_bg | split: '.' | first -%}
+
+{%- assign current_members = site.members | where_exp: 'm', 'm.group != "Alumni"' | where_exp: 'm', 'm.hidden != true' -%} {%- assign alumni_count =
+site.data.alumni.phd.size | plus: site.data.alumni.postdoc.size -%} {%- assign active_projects = site.projects | where: 'status', 'active' -%} {%-
+assign hero_base = page.hero_bg | split: '.' | first -%}
 
 <section class="hero">
   <div class="hero-media">
@@ -17,7 +17,7 @@ layout: default
       height="500"
       fetchpriority="high"
       loading="eager"
-    >
+    />
   </div>
   <div class="container">
     <div class="hero-inner">
@@ -32,7 +32,9 @@ layout: default
         <div class="stat"><b>{{ current_members.size }}</b><span>current members</span></div>
         <div class="stat"><b>{{ site.data.alumni.phd.size }}</b><span>PhD graduates</span></div>
         <div class="stat"><b>{{ active_projects.size }}</b><span>active projects</span></div>
-        {% if site.data.code.repos %}<div class="stat"><b>{{ site.data.code.repos.size }}</b><span>open-source repos</span></div>{% endif %}
+        {% if site.data.code.repos %}
+        <div class="stat"><b>{{ site.data.code.repos.size }}</b><span>open-source repos</span></div>
+        {% endif %}
       </div>
     </div>
   </div>
@@ -46,14 +48,14 @@ layout: default
         <h2>Research areas</h2>
       </div>
     </div>
-    <div class="prose" style="max-width:820px;margin-bottom:24px">{{ content }}</div>
+    <div class="prose" style="max-width: 820px; margin-bottom: 24px">{{ content }}</div>
     <div class="grid grid-3">
       {% for a in page.areas %}
-        <div class="area">
-          <div class="area-icon">{% include icon.liquid name=a.icon %}</div>
-          <h3>{{ a.title }}</h3>
-          <p>{{ a.text }}</p>
-        </div>
+      <div class="area">
+        <div class="area-icon">{% include icon.liquid name=a.icon %}</div>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.text }}</p>
+      </div>
       {% endfor %}
     </div>
   </div>
@@ -61,38 +63,45 @@ layout: default
 
 <section class="section">
   <div class="container">
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px">
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px">
       <div>
         <div class="section-head">
-          <div><p class="eyebrow">Latest</p><h2>News</h2></div>
+          <div>
+            <p class="eyebrow">Latest</p>
+            <h2>News</h2>
+          </div>
           <a class="more-link" href="{{ '/news/' | relative_url }}">All news {% include icon.liquid name="arrow-right" %}</a>
         </div>
         {% include news.html limit=6 %}
       </div>
       <div>
         <div class="section-head">
-          <div><p class="eyebrow">In the lab</p><h2>Life at CSL</h2></div>
+          <div>
+            <p class="eyebrow">In the lab</p>
+            <h2>Life at CSL</h2>
+          </div>
         </div>
         <div data-gallery>
           <div class="gallery" tabindex="0" aria-label="Lab photos">
-            {% for img in site.data.gallery.images %}
-              {% assign gbase = img.file_name | split: '.' | first %}
-              <figure>
-                <img
-                  src="{{ '/assets/img/gallery/' | append: gbase | append: '-720.webp' | relative_url }}"
-                  srcset="{{ '/assets/img/gallery/' | append: gbase | append: '-720.webp' | relative_url }} 720w, {{ '/assets/img/gallery/' | append: gbase | append: '-1280.webp' | relative_url }} 1280w"
-                  sizes="(min-width: 900px) 520px, 86vw"
-                  alt="{{ img.description | escape }}"
-                  width="720"
-                  height="480"
-                  loading="lazy"
-                  decoding="async"
-                >
-                {% if img.description %}<figcaption>{{ img.description }}</figcaption>{% endif %}
-              </figure>
+            {% for img in site.data.gallery.images %} {% assign gbase = img.file_name | split: '.' | first %}
+            <figure>
+              <img
+                src="{{ '/assets/img/gallery/' | append: gbase | append: '-720.webp' | relative_url }}"
+                srcset="{{ '/assets/img/gallery/' | append: gbase | append: '-720.webp' | relative_url }} 720w, {{ '/assets/img/gallery/' | append: gbase | append: '-1280.webp' | relative_url }} 1280w"
+                sizes="(min-width: 900px) 520px, 86vw"
+                alt="{{ img.description | escape }}"
+                width="720"
+                height="480"
+                loading="lazy"
+                decoding="async"
+              />
+              {% if img.description %}
+              <figcaption>{{ img.description }}</figcaption>
+              {% endif %}
+            </figure>
             {% endfor %}
           </div>
-          <div class="gallery-controls" style="margin-top:10px;justify-content:flex-end">
+          <div class="gallery-controls" style="margin-top: 10px; justify-content: flex-end">
             <button class="icon-btn" type="button" data-dir="-1" aria-label="Previous photo">{% include icon.liquid name="chevron-left" %}</button>
             <button class="icon-btn" type="button" data-dir="1" aria-label="Next photo">{% include icon.liquid name="chevron-right" %}</button>
           </div>
@@ -105,7 +114,10 @@ layout: default
 <section class="section">
   <div class="container">
     <div class="section-head">
-      <div><p class="eyebrow">Recent work</p><h2>Selected publications</h2></div>
+      <div>
+        <p class="eyebrow">Recent work</p>
+        <h2>Selected publications</h2>
+      </div>
       <a class="more-link" href="{{ '/publications/' | relative_url }}">All publications {% include icon.liquid name="arrow-right" %}</a>
     </div>
     <div class="publications">{% bibliography -f papers -q @*[selected=true]* %}</div>
@@ -114,13 +126,18 @@ layout: default
 
 <section class="section">
   <div class="container">
-    <div class="section-head"><div><p class="eyebrow">Community</p><h2>Centers &amp; consortia</h2></div></div>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Community</p>
+        <h2>Centers &amp; consortia</h2>
+      </div>
+    </div>
     <div class="affils">
       {% for a in page.affiliations %}
-        <div class="affil">
-          <b>{% if a.url %}<a href="{{ a.url }}" style="color:inherit">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}</b>
-          <span>{{ a.text }}</span>
-        </div>
+      <div class="affil">
+        <b>{% if a.url %}<a href="{{ a.url }}" style="color: inherit">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}</b>
+        <span>{{ a.text }}</span>
+      </div>
       {% endfor %}
     </div>
   </div>

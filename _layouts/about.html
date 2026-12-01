@@ -1,11 +1,11 @@
 ---
 layout: default
 ---
-{%- comment -%} Profile page for a lab member (_members/*.md). {%- endcomment -%}
-{% assign p = page.profile %}
-{% assign img_base = p.image | split: '/' | last | split: '.' | first %}
+
+{%- comment -%} Profile page for a lab member (_members/*.md). {%- endcomment -%} {% assign p = page.profile %} {% assign img_base = p.image | split:
+'/' | last | split: '.' | first %}
 <div class="container">
-  <p style="margin:28px 0 0"><a href="{{ '/people/' | relative_url }}" class="more-link">{% include icon.liquid name="chevron-left" %} Team</a></p>
+  <p style="margin: 28px 0 0"><a href="{{ '/people/' | relative_url }}" class="more-link">{% include icon.liquid name="chevron-left" %} Team</a></p>
   <section class="profile-head">
     {% if p.image %}
     <img
@@ -15,34 +15,32 @@ layout: default
       height="200"
       fetchpriority="high"
       loading="eager"
-    >
-    {% else %}
-      {% assign parts = p.name | split: ' ' %}
-      <span class="initials-avatar profile-initials" aria-hidden="true">{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}</span>
+    />
+    {% else %} {% assign parts = p.name | split: ' ' %}
+    <span class="initials-avatar profile-initials" aria-hidden="true">{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}</span>
     {% endif %}
     <div>
       <p class="eyebrow">{{ page.group | default: 'Team' }}{% if page.years %} · {{ page.years }}{% endif %}</p>
       <h1>{{ p.name }}</h1>
-      {% if p.position or p.role %}<p class="profile-meta">{{ p.role | default: '' }}{% if p.role and p.position %} · {% endif %}{{ p.position }}</p>{% endif %}
-      {% if page.coadvisor %}<p class="profile-meta">Co-advised with {{ page.coadvisor }}</p>{% endif %}
-      {% if page.group == 'Alumni' and page.title and page.company %}<p class="profile-meta"><strong>Now:</strong> {{ page.title }}, {{ page.company }}</p>{% endif %}
-      {% if page.thesis %}<p class="profile-meta"><strong>Thesis:</strong> <em>{{ page.thesis }}</em></p>{% endif %}
-      {% include member_links.liquid p=p %}
+      {% if p.position or p.role %}
+      <p class="profile-meta">{{ p.role | default: '' }}{% if p.role and p.position %} · {% endif %}{{ p.position }}</p>
+      {% endif %} {% if page.coadvisor %}
+      <p class="profile-meta">Co-advised with {{ page.coadvisor }}</p>
+      {% endif %} {% if page.group == 'Alumni' and page.title and page.company %}
+      <p class="profile-meta"><strong>Now:</strong> {{ page.title }}, {{ page.company }}</p>
+      {% endif %} {% if page.thesis %}
+      <p class="profile-meta"><strong>Thesis:</strong> <em>{{ page.thesis }}</em></p>
+      {% endif %} {% include member_links.liquid p=p %}
     </div>
   </section>
 
-  <article class="prose" style="max-width:820px">
-    {{ content }}
-  </article>
+  <article class="prose" style="max-width: 820px">{{ content }}</article>
 
-  {% if page.publications %}
-    {% capture pubs %}{% bibliography -f papers -q @*[{{ page.publications }}]* %}{% endcapture %}
-    {% assign pubs_text = pubs | strip_html | strip %}
-    {% if pubs_text != '' %}
-      <section class="section" style="padding-top:24px">
-        <h2>Publications with the lab</h2>
-        <div class="publications">{{ pubs }}</div>
-      </section>
-    {% endif %}
-  {% endif %}
+  {% if page.publications %} {% capture pubs %}{% bibliography -f papers -q @*[{{ page.publications }}]* %}{% endcapture %} {% assign pubs_text = pubs
+  | strip_html | strip %} {% if pubs_text != '' %}
+  <section class="section" style="padding-top: 24px">
+    <h2>Publications with the lab</h2>
+    <div class="publications">{{ pubs }}</div>
+  </section>
+  {% endif %} {% endif %}
 </div>

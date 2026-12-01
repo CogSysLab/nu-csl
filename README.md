@@ -17,17 +17,17 @@ The site is a Jekyll site that started from [al-folio](https://github.com/alshed
 
 ## Where things live
 
-| What | File(s) |
-| --- | --- |
-| Home page text, research areas, affiliations | `_pages/about.md` (front matter), layout `_layouts/home.html` |
-| Current members (one page each) | `_members/<last>_<first>.md` |
-| Alumni (PhD, postdoc, MS) | `_data/alumni.yml` |
-| Research projects (one page each) | `_projects/<slug>.md` |
-| Publications | `_bibliography/papers.bib` (`status={published}` or `{under review}`, `selected={true}` shows on home) |
-| News | `_news/*.md` |
-| Code page repositories | `_data/repositories.yml` (+ fallback cache `_data/repo_cache.json`) |
-| Lab photo strip on the home page | `_data/gallery.yml` |
-| Navigation | front matter `nav: true` and `nav_order` in `_pages/*` |
+| What                                         | File(s)                                                                                                |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Home page text, research areas, affiliations | `_pages/about.md` (front matter), layout `_layouts/home.html`                                          |
+| Current members (one page each)              | `_members/<last>_<first>.md`                                                                           |
+| Alumni (PhD, postdoc, MS)                    | `_data/alumni.yml`                                                                                     |
+| Research projects (one page each)            | `_projects/<slug>.md`                                                                                  |
+| Publications                                 | `_bibliography/papers.bib` (`status={published}` or `{under review}`, `selected={true}` shows on home) |
+| News                                         | `_news/*.md`                                                                                           |
+| Code page repositories                       | `_data/repositories.yml` (+ fallback cache `_data/repo_cache.json`)                                    |
+| Lab photo strip on the home page             | `_data/gallery.yml`                                                                                    |
+| Navigation                                   | front matter `nav: true` and `nav_order` in `_pages/*`                                                 |
 
 ### Adding a lab member
 
@@ -36,18 +36,18 @@ Create `_members/lastname_firstname.md`:
 ```yaml
 ---
 layout: about
-group: PhD Students        # Faculty | Staff | Postdoctoral Researchers | PhD Students | ...
-group_rank: 3              # order of the group on the Team page
+group: PhD Students # Faculty | Staff | Postdoctoral Researchers | PhD Students | ...
+group_rank: 3 # order of the group on the Team page
 lastname: Lastname
 title: First Lastname
-coadvisor: "Name"          # optional
-publications: "author^=*Lastname"   # optional: lists their papers on their profile
+coadvisor: "Name" # optional
+publications: "author^=*Lastname" # optional: lists their papers on their profile
 teaser: >
   One or two sentences shown on the Team page card.
 profile:
   name: First Lastname
   role: PhD Student
-  image: profile_pictures/firstl.jpg   # optional; initials are shown if missing
+  image: profile_pictures/firstl.jpg # optional; initials are shown if missing
   email: you@northeastern.edu
   website: https://...
   scholar: https://scholar.google.com/citations?user=...
@@ -69,13 +69,13 @@ Create `_projects/<slug>.md` with `title`, `summary`, `status` (`active` or `com
 
 Templates never load original photos. They load WebP variants that you generate once with ImageMagick:
 
-| Image | Variant the site loads | Command |
-| --- | --- | --- |
-| Profile photo `profile_pictures/x.jpg` | `profile_pictures/opt/x.webp` (400×400) | `magick x.jpg -auto-orient -resize 400x400^ -gravity center -extent 400x400 -strip -quality 80 opt/x.webp` |
-| Project image `projects/.../x.png` | `x-720.webp` next to it | `magick x.png -resize '720x>' -strip -quality 78 x-720.webp` |
-| Gallery photo `gallery/x.jpg` | `x-720.webp` and `x-1280.webp` | `magick x.jpg -resize '720x>' -quality 70 x-720.webp` (and `1280x>`) |
-| Page banner `header/x.jpg` | `x-800.webp` and `x-1600.webp` | `magick x.jpg -resize '800x>' -quality 66 x-800.webp` (and `1600x>`) |
-| Publication preview `publication_preview/x.png` | `publication_preview/thumb/x.webp` | `magick x.png -resize '480x480>' -strip -quality 78 thumb/x.webp` |
+| Image                                           | Variant the site loads                  | Command                                                                                                    |
+| ----------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Profile photo `profile_pictures/x.jpg`          | `profile_pictures/opt/x.webp` (400×400) | `magick x.jpg -auto-orient -resize 400x400^ -gravity center -extent 400x400 -strip -quality 80 opt/x.webp` |
+| Project image `projects/.../x.png`              | `x-720.webp` next to it                 | `magick x.png -resize '720x>' -strip -quality 78 x-720.webp`                                               |
+| Gallery photo `gallery/x.jpg`                   | `x-720.webp` and `x-1280.webp`          | `magick x.jpg -resize '720x>' -quality 70 x-720.webp` (and `1280x>`)                                       |
+| Page banner `header/x.jpg`                      | `x-800.webp` and `x-1600.webp`          | `magick x.jpg -resize '800x>' -quality 66 x-800.webp` (and `1600x>`)                                       |
+| Publication preview `publication_preview/x.png` | `publication_preview/thumb/x.webp`      | `magick x.png -resize '480x480>' -strip -quality 78 thumb/x.webp`                                          |
 
 ## Code page
 

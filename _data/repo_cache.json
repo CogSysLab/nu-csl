@@ -12,16 +12,7 @@
       "stargazers_count": 160,
       "forks_count": 44,
       "pushed_at": "2026-11-24T21:36:19Z",
-      "topics": [
-        "bci",
-        "brain-computer-interface",
-        "data-acquisition",
-        "eeg",
-        "language-model",
-        "python",
-        "python3",
-        "signal-processing"
-      ],
+      "topics": ["bci", "brain-computer-interface", "data-acquisition", "eeg", "language-model", "python", "python3", "signal-processing"],
       "archived": false,
       "fork": false
     },

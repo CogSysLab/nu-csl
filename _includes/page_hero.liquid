@@ -20,8 +20,12 @@
     </div>
   {% endif %}
   <div class="container page-hero-inner">
-    {% if page.hero_eyebrow %}<p class="eyebrow">{{ page.hero_eyebrow }}</p>{% endif %}
+    {% if page.hero_eyebrow %}
+      <p class="eyebrow">{{ page.hero_eyebrow }}</p>
+    {% endif %}
     <h1>{{ page.hero_title | default: page.title }}</h1>
-    {% if page.hero_text %}<p>{{ page.hero_text }}</p>{% endif %}
+    {% if page.hero_text %}
+      <p>{{ page.hero_text }}</p>
+    {% endif %}
   </div>
 </section>

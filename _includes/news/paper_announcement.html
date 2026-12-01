@@ -8,7 +8,11 @@
       <div class="author-container">
         <div class="paper-announcement-profile-img-container">
           <img
-            src="{{ '/assets/img/profile_pictures/opt/' | append: image | split: '.' | first | append: '.webp' | relative_url }}" loading="lazy" decoding="async" width="200" height="200"
+            src="{{ '/assets/img/profile_pictures/opt/' | append: image | split: '.' | first | append: '.webp' | relative_url }}"
+            loading="lazy"
+            decoding="async"
+            width="200"
+            height="200"
             alt="{{ author }}"
             class="profile-img {% if author_list.size > 1 %}small-profile-img{% endif %}"
           />

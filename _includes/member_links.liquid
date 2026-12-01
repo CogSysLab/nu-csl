@@ -14,7 +14,7 @@
     {%- endunless -%}
   {%- endif -%}
   {%- if p.github -%}
-    <a href="https://github.com/{{ p.github | remove: "https://github.com/" }}" title="GitHub">
+    <a href="https://github.com/{{ p.github | remove: 'https://github.com/' }}" title="GitHub">
       {%- include icon.liquid name="github" label="GitHub" -%}
     </a>
   {%- endif -%}

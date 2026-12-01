@@ -7,7 +7,7 @@ years: PhD 2024
 coadvisor: "Mathew Yarossi"
 title: Associate Research Scientist
 company: Northeastern University
-description: Profile of  Yunus Bicer,  PhD candidate at the Cognitive Systems Lab
+description: Profile of Yunus Bicer, PhD alumnus (2024) of the Cognitive Systems Lab
 lastname: Bicer
 publications: "author^=*Bicer || author^=*Yunus Bicer || renamed^=*Yunus Bicer"
 teaser: >

@@ -29,7 +29,7 @@ hero_image: /assets/img/header/projectbackground.webp
         {% if project.img %}
           {% assign pimg = project.img | split: '.' | first %}
           <div class="card-media{% if project.img_contain %} contain{% endif %}">
-            <img src="{{ pimg | append: '-720.webp' | relative_url }}" alt="" width="720" height="405" loading="lazy" decoding="async">
+            <img src="{{ pimg | append: '-720.webp' | relative_url }}" alt="" width="720" height="405" {% if forloop.index <= 2 %}loading="eager"{% else %}loading="lazy"{% endif %} decoding="async">
           </div>
         {% else %}
           <div class="card-media placeholder" aria-hidden="true">{% include icon.liquid name=project.icon %}</div>

@@ -84,10 +84,27 @@ hero_image: /assets/img/header/teambackground.webp
   <details class="card" style="padding:4px 20px">
     <summary style="cursor:pointer;padding:14px 0;font-weight:700;font-size:1.1rem">Master's thesis &amp; project alumni ({{ ms_alumni.size }})</summary>
     <ul class="ms-list">
-      {% for a in ms_alumni %}<li><b>{{ a.name }}</b> <span class="muted">· {{ a.year }}</span><br><span class="thesis">“{{ a.thesis }}”</span></li>{% endfor %}
+      {% for a in ms_alumni %}<li><b>{{ a.name }}</b>{% if a.year %} <span class="muted">· {{ a.year }}</span>{% endif %}{% if a.thesis %}<br><span class="thesis">“{{ a.thesis }}”</span>{% endif %}</li>{% endfor %}
     </ul>
   </details>
 </section>
+
+{%- assign ug_groups = "capstone|Senior capstone teams,reu|REU (Research Experiences for Undergraduates) students,k12|High-school interns and RET teachers" | split: ',' -%}
+{% for g in ug_groups %}
+  {%- assign g_key = g | split: '|' | first -%}
+  {%- assign g_title = g | split: '|' | last -%}
+  {%- assign g_list = site.data.alumni[g_key] -%}
+  {% if g_list.size > 0 %}
+  <section class="team-group" style="margin-top:-12px">
+    <details class="card" style="padding:4px 20px">
+      <summary style="cursor:pointer;padding:14px 0;font-weight:700;font-size:1.1rem">{{ g_title }} ({{ g_list.size }} {% if g_key == 'capstone' %}teams{% else %}cohorts{% endif %})</summary>
+      <ul class="ms-list">
+        {% for a in g_list %}<li><b>{{ a.year }}</b> <span class="muted">·</span> {{ a.names }}{% if a.note %}<br><span class="thesis">{{ a.note }}</span>{% endif %}</li>{% endfor %}
+      </ul>
+    </details>
+  </section>
+  {% endif %}
+{% endfor %}
 
 <section class="section" style="padding-bottom:0">
   <div class="card" style="padding:24px 26px">

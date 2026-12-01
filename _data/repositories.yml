@@ -40,6 +40,16 @@ github_repos:
   - neu-spiral/RCS_ATR
   - neu-spiral/OptimalTrackingAndControl
   - CAMBI-tech/BciPy
+  # Paper code hosted on lab members' personal accounts
+  - ahmetdemirkayaee/Deep-Active-Learning-with-Semidefinite-Embedding-for-Batch-Sampling
+  - Faghihpirayesh/fetal-brain-extraction
+  - Faghihpirayesh/E2MIP_Challenge_FetalBrainSegmentation
+  - paulghanem/BLADDER
+  - paulghanem/Recursive_NODE
+  - paulghanem/IRL_Radar
+  - singh17ashu/Inv-Senet-Invariant-Self-Expression-Network
+  - singh17ashu/Path-JEPA
+  - akbar-navid/mriStitchMask
   # Public repositories of the neu-spiral/csl team
   - neu-spiral/MarkovType
   - neu-spiral/SSplain

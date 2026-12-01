@@ -6,8 +6,9 @@
   <link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url }}">
 {% endif %}
 
-<!-- One small, render-critical stylesheet (no CSS frameworks, no web fonts, no icon fonts) -->
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
+<!-- The whole stylesheet is small (~6 KB gzipped), so it is inlined: no render-blocking CSS request on first paint -->
+{%- capture site_css -%}{% include styles.scss %}{%- endcapture -%}
+<style>{{ site_css | scssify }}</style>
 
 {% assign preload_hero = page.hero_image | default: page.hero_bg %}
 {% if preload_hero %}

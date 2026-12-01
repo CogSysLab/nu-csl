@@ -12,14 +12,18 @@
   {%- when 'Julia' -%}{%- assign lang_color = '#a270ba' -%}
   {%- else -%}{%- assign lang_color = '#8b949e' -%}
 {%- endcase -%}
+{%- assign repo_desc = r.description | default: site.data.repo_descriptions[r.full_name] | default: 'No description provided.' | strip -%}
+{%- assign first_ch = repo_desc | slice: 0 -%}
+{%- assign last_ch = repo_desc | slice: -1 -%}
+{%- if first_ch == '"' and last_ch == '"' -%}{%- assign inner_len = repo_desc.size | minus: 2 -%}{%- assign repo_desc = repo_desc | slice: 1, inner_len -%}{%- endif -%}
 {%- if r.html_url -%}{%- assign repo_url = r.html_url -%}{%- else -%}{%- assign repo_url = 'https://github.com/' | append: r.full_name -%}{%- endif -%}
-<a class="card repo" href="{{ repo_url }}" data-search="{{ r.full_name | downcase }} {{ r.description | downcase | escape }} {{ r.language | downcase }} {{ r.topics | join: ' ' }}">
+<a class="card repo" href="{{ repo_url }}" data-search="{{ r.full_name | downcase }} {{ repo_desc | downcase | escape }} {{ r.language | downcase }} {{ r.topics | join: ' ' }}">
   <div class="card-body">
     <div class="repo-name">
       {% include icon.liquid name="repo" %}
       <span><span class="owner">{{ r.owner | default: r.full_name | split: '/' | first }}/</span>{{ r.name }}</span>
     </div>
-    <p class="card-text clamp-3">{{ r.description | default: 'No description provided.' | escape }}</p>
+    <p class="card-text clamp-3">{{ repo_desc | escape }}</p>
     {% if r.topics and r.topics.size > 0 %}
       <div class="chips">{% for t in r.topics limit: 4 %}<span class="chip">{{ t }}</span>{% endfor %}</div>
     {% endif %}

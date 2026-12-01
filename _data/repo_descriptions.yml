@@ -1,0 +1,25 @@
+# Fallback descriptions for the Code page, used when a repository has no
+# description on GitHub. Keys are owner/name (case-sensitive, as on GitHub).
+# Written from each repository's README (checked Nov 2026).
+neu-spiral/OptimalTrackingAndControl: "Cognitive radar mobility (ARL FREEDOM): optimizing mobile radar positions for multi-target tracking with Model Predictive Path Integral control, in JAX."
+neu-spiral/Hybrid-ODE-NN: A hybrid ODE–neural network framework for modeling incomplete physiological systems, learning missing equations and unobserved states.
+neu-spiral/iROPASSISTPackage: iROP ASSIST, a Python package for computer-based retinopathy of prematurity image analysis that computes a severity score from a retinal image or vessel mask.
+neu-spiral/RTS_Physics_NN_Hybrid_Dynamics: RTS smoother-guided learning of physics-based neural differential models for partially observed, noisy dynamical systems.
+neu-spiral/DMLEforAL: Dependency-aware maximum likelihood estimation (DMLE) for active learning.
+neu-spiral/TMS-EMG: Forward and inverse motor cortex mapping from TMS-EMG data with convolutional networks.
+neu-spiral/Epileptogenesis: Multimodal and unimodal classification of post-traumatic seizures (epileptogenesis after traumatic brain injury).
+neu-spiral/EquiGenDyna: Equivariant deep dynamical model for motion prediction.
+neu-spiral/Active-RBI: Active recursive Bayesian inference using Rényi information measures for fast, accurate sequential estimation.
+neu-spiral/SeverityScoreForROP: "A severity score for retinopathy of prematurity: a multi-expert generative model combining class and pairwise comparison labels (KDD 2019)."
+neu-spiral/ROP_UNetSeg_Comparison: Automated ROP diagnosis from U-Net vessel segmentation features and a multi-expert model of class and comparison labels.
+neu-spiral/TMSArtifactRemovalWithQuasiRNN: Removal of TMS-induced artifacts from EEG with quasi-recurrent neural networks.
+neu-spiral/Robust-Fusion-of-c-VEP-and-Gaze-Dataset: Dataset for "Robust Fusion of c-VEP and Gaze" (IEEE Sensors Letters, 2018).
+paulghanem/BLADDER: "BLADDER: Biomechanistic Learning Augmentation of Deep Differential Equation Representations for lower urinary tract dynamics."
+paulghanem/Recursive_NODE: Recursive neural ordinary differential equations (RNODE) for learning dynamics of partially observed systems.
+paulghanem/IRL_Radar: Guided cost learning (inverse reinforcement learning) for discrete action spaces.
+singh17ashu/Inv-Senet-Invariant-Self-Expression-Network: "Inv-SENet: invariant self-expression network for clustering under biased data (ICASSP 2023)."
+singh17ashu/Path-JEPA: "Project page for Path-JEPA (ECCV 2026), self-supervised learning with joint-embedding predictive architectures; code release coming soon."
+Faghihpirayesh/fetal-brain-extraction: "Fetal-BET: a deep-learning brain extraction tool for fetal MRI, trained on 72,000 images."
+Faghihpirayesh/E2MIP_Challenge_FetalBrainSegmentation: Starting point for the E2MIP Challenge (MICCAI 2024) task on 2D fetal brain MRI segmentation, with MONAI and PyTorch.
+ahmetdemirkayaee/Deep-Active-Learning-with-Semidefinite-Embedding-for-Batch-Sampling: Deep active learning with semidefinite embedding for batch sampling, on MNIST and ROP datasets.
+akbar-navid/mriStitchMask: MRI image stitching and masking demo.

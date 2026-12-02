@@ -7,7 +7,7 @@ team_frontpage: false
 title: Dr. Yorgos Stratis
 description: Profile of Dr. Yorgos Stratis, former Associate Research Scientist at the Cognitive Systems Lab.
 lastname: Stratis
-publications: "author^=*Yorgos || author^=*Stratis Yorgos"
+publications: "author^=*Yorgos || author^=*Stratis, Georgios || renamed^=*Georgios Stratis"
 teaser: >
   I am a researcher with expertise in physics and machine learning. I strongly value soft skills and can convey complex technical concepts to non-experts. I believe in the power of collaboration between interdisciplinary teams and am interested in partnering with industry affiliates to apply cutting edge research to address problems with social, medical, and economic ramifications.
 profile:

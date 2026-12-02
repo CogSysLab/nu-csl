@@ -42,6 +42,12 @@ phd:
     now: Applied Scientist, Amazon
     image: AhmetDemirkaya
     profile: /members/demirkaya_ahmet/
+  - name: Nina Shamsi
+    year: 2026
+    thesis: Geometric Operators on Curvilinear and Tubular Representations under Label Scarcity
+    image: shamsi_nina
+    profile: /members/shamsi_nina/
+    url: https://ninashamsi.com/
   - name: Paul Ghanem
     year: 2025
     thesis: "Recursive Methods for Online Machine Learning: Theory and Practice"

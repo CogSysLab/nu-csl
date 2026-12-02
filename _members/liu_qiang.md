@@ -9,7 +9,7 @@ description: Profile of Qiang Liu, M.Sc, PhD student
 lastname: Liu
 publications: "author^=*Qiang"
 teaser: >
-  I am a first year Ph.D. student at Dr. Deniz. Erdogmus's lab. My research interest is open-source fast MRI sequence development and image reconstruction.
+  I am a Ph.D. student in Dr. Deniz Erdoğmuş's lab. My research interest is open-source fast MRI sequence development and image reconstruction.
 profile:
   name: Qiang Liu
   role: PhD Student

@@ -1,18 +1,19 @@
 ---
 layout: about
 inline: false
-group: PhD Students
-group_rank: 3
+group: Alumni
+group_rank: 10
+years: PhD 2026
 coadvisor: "Michael Everett"
 title: Michael Potter
-description: Profile of  Michael Potter,  M.Sc, PhD student at the Cognitive Systems Lab
+description: Profile of Michael Potter, PhD alumnus (2026) of the Cognitive Systems Lab
 lastname: Potter
 publications: "author^=*Potter || author^=*Michael Potter || renamed^=*Michael Potter"
 teaser: >
   I am a PhD student interested in Bayesian statistics, time-to-event modeling, and physics-based deep learning. A fun fact about me is that I am a professional juggler (I can juggle anything).
 profile:
   name: Michael Potter
-  role: PhD Student
+  role: PhD 2026
   align: right
   image: profile_pictures/potterm.jpg
   email: potter.mi@northeastern.edu

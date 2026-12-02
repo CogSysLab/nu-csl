@@ -69,8 +69,8 @@ hero_image: /assets/img/header/teambackground.webp
   </div>
   {% endif %}
 </section>
-{% endfor %} {%- assign phd_alumni = site.data.alumni.phd | sort: 'year' | reverse -%} {%- assign postdoc_alumni = site.data.alumni.postdoc -%} {%-
-assign ms_alumni = site.data.alumni.ms | sort: 'year' | reverse -%}
+{% endfor %} {%- assign phd_alumni = site.data.alumni.phd | sort: 'year', 'last' | reverse -%} {%- assign postdoc_alumni = site.data.alumni.postdoc
+-%} {%- assign ms_alumni = site.data.alumni.ms | sort: 'year' | reverse -%}
 
 <section class="team-group" id="alumni" data-filter-section>
   <h2>PhD Alumni <span class="count">{{ phd_alumni.size }}</span></h2>

@@ -1,13 +1,40 @@
 # Lab alumni shown on the Team page (/people/).
 # Source: Prof. Erdoğmuş's CV (deniz.sites.northeastern.edu, Apr 2026), Northeastern commencement
-# program (2025), and alumni Google Scholar / personal pages (checked Nov 2026).
+# program (2025), and alumni Google Scholar / personal pages (checked Nov 2026), LinkedIn (checked Dec 2026).
 #
-# Fields: name, year (graduation or end year), thesis, coadvisor, now (verified current position)
+# Fields: name, year (graduation or end year; omit if unknown, sorts first), label (overrides "PhD"/"Postdoc"), thesis, coadvisor, now (verified current position)
 # or after (first position after the lab, from the CV, when the current one is not verified),
 # image (file in assets/img/profile_pictures/opt/, without extension), profile (member page URL),
 # url (personal page / LinkedIn / Scholar).
 
 phd:
+  - name: Elifnur Sunger
+    year: 2026
+    coadvisor: Jennifer Dy
+    now: Senior Machine Learning Engineer, Analog Devices
+    image: ElifnurSunger
+    profile: /members/sunger_elifnur/
+  - name: Ashutosh Singh
+    year: 2026
+    now: Research Scientist, Honda Research Institute USA
+    image: ashutoshsing
+    profile: /members/singh_ashutosh/
+  - name: Michael Potter
+    year: 2026
+    coadvisor: Michael Everett
+    now: Senior Navigation Engineer, MITRE
+    image: potterm
+    profile: /members/potter_michael/
+  - name: Beyza Kalkanlı
+    coadvisor: Jennifer Dy and Stratis Ioannidis
+    now: Machine Learning Software Engineer, Apple
+    image: beyzak
+    profile: /members/kalkanli_beyza/
+  - name: Ahmet Demirkaya
+    coadvisor: Yogesh Rathi
+    now: Applied Scientist, Amazon
+    image: AhmetDemirkaya
+    profile: /members/demirkaya_ahmet/
   - name: Paul Ghanem
     year: 2025
     thesis: "Recursive Methods for Online Machine Learning: Theory and Practice"
@@ -236,6 +263,11 @@ phd:
     url: https://www.linkedin.com/in/umutozertem/
 
 postdoc:
+  - name: Yorgos Stratis
+    image: yorgoss
+    label: Research Scientist
+    now: Machine Learning Scientist II, Wayfair
+    profile: /members/stratis_yorgos/
   - name: Tales Imbiriba
     image: imbiriba_tales
     years: until 2023

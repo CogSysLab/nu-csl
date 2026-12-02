@@ -1,19 +1,20 @@
 ---
 layout: about
 inline: false
-group: PhD Students
-group_rank: 3
+group: Alumni
+group_rank: 10
+years: PhD 2026
 coadvisor: "Jennifer Dy"
-team_frontpage: true
+team_frontpage: false
 title: Elifnur Sunger
-description: Profile of Elifnur Sunger, PhD student at the Cognitive Systems Lab
+description: Profile of Elifnur Sunger, PhD alumna (2026) of the Cognitive Systems Lab
 lastname: Sunger
 publications: "author^=*Sunger || author^=*Elifnur Sunger || renamed^=*Elifnur Sunger"
 teaser: >
   I am interested in machine learning applications for healthcare, specifically in explaining black-box models for Retinopathy of Prematurity classification and developing a Brain-Computer Interface (BCI) typing task using noninvasive EEG. I enjoy baking, and I just started pottery!
 profile:
   name: Elifnur Sunger
-  role: PhD Candidate
+  role: PhD 2026
   align: right
   image: profile_pictures/ElifnurSunger.png
   email: sunger@ece.neu.edu

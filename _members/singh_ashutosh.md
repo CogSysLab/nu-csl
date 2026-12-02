@@ -1,11 +1,12 @@
 ---
 layout: about
 inline: false
-group: PhD Students
-group_rank: 3
-team_frontpage: true
+group: Alumni
+group_rank: 10
+years: PhD 2026
+team_frontpage: false
 title: Ashutosh Singh
-description: Profile of Ashutosh Singh, Doctoral Researcher at the Cognitive Systems Lab
+description: Profile of Ashutosh Singh, PhD alumnus (2026) of the Cognitive Systems Lab
 lastname: Singh
 publications: "author^=*Singh || author^=Ashutosh Singh || renamed^=*Ashutosh Singh"
 teaser: >
@@ -15,9 +16,9 @@ profile:
   name: Ashutosh Singh
   align: right
   image: profile_pictures/ashutoshsing.jpeg
-  role: PhD Candidate
+  role: PhD 2026
   email: singh.ashu@northeastern.edu
-  linkedin: ashutosh-singh-8b034070
+  linkedin: ashutosh-singh-phd-8b034070
   website: https://ashutosh17dec.github.io
   scholar: https://scholar.google.com/citations?user=t2mczyYAAAAJ&hl=en
   address: >

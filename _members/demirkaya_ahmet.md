@@ -1,19 +1,19 @@
 ---
 layout: about
 inline: false
-group: PhD Students
-group_rank: 3
+group: Alumni
+group_rank: 10
 coadvisor: "Yogesh Rathi (Brigham and Women's Hospital)"
-team_frontpage: true
+team_frontpage: false
 title: Ahmet Demirkaya
-description: Profile of Ahmet Demirkaya, PhD student at the Cognitive Systems Lab
+description: Profile of Ahmet Demirkaya, PhD alumnus of the Cognitive Systems Lab
 lastname: Demirkaya
 publications: "author^=*Demirkaya || author^=*Ahmet Demirkaya || renamed^=*Ahmet Demirkaya"
 teaser: >
   My research focuses on developing hybrid modeling frameworks that merge physics-based methods with neural networks to explore complex dynamic systems, particularly those with partially observed states. Additionally, I am applying machine learning to time series data for forecasting applications, such as utilizing wearable biosensing technology to predict aggressive behavior in autistic youth.
 profile:
   name: Ahmet Demirkaya
-  role: PhD Candidate
+  role: PhD Alumnus
   align: right
   image: profile_pictures/AhmetDemirkaya.jpg
   email: demirkaya@ece.neu.edu

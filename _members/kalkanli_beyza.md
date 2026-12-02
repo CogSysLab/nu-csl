@@ -1,12 +1,12 @@
 ---
 layout: about
 inline: false
-group: PhD Students
-group_rank: 3
+group: Alumni
+group_rank: 10
 coadvisor: "Jennifer Dy and Stratis Ioannidis"
-team_frontpage: true
+team_frontpage: false
 title: Beyza Kalkanlı
-description: Profile of Beyza Kalkanlı, Doctoral Researcher at the Cognitive Systems Lab
+description: Profile of Beyza Kalkanlı, PhD alumna of the Cognitive Systems Lab
 lastname: Kalkanlı
 publications: "author^=*Kalkanlı || author^=*Kalkanli"
 teaser: >
@@ -16,7 +16,7 @@ profile:
   name: Beyza Kalkanlı
   align: right
   image: profile_pictures/beyzak.jpeg
-  role: PhD Candidate
+  role: PhD Alumna
   website: https://sites.google.com/view/beyzakalkanli
   scholar: https://sites.google.com/view/beyzakalkanli
   address: >

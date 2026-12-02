@@ -35,7 +35,7 @@
       {%- endif %}
     </div>
     <div class="deg">
-      {{ include.label -}}
+      {{ a.label | default: include.label -}}
       {%- if a.year %} · {{ a.year }}{% endif -%}
       {%- if a.years %} · {{ a.years }}{% endif -%}
       {%- if a.coadvisor %} · co-advised with {{ a.coadvisor }}{% endif %}

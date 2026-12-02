@@ -1,11 +1,11 @@
 ---
 layout: about
 inline: false
-group: Staff
-group_rank: 2
-team_frontpage: true
+group: Alumni
+group_rank: 10
+team_frontpage: false
 title: Dr. Yorgos Stratis
-description: Profile of Dr. Yorgos Stratis, Postdoctoral Researcher at the Cognitive Systems Lab.
+description: Profile of Dr. Yorgos Stratis, former Associate Research Scientist at the Cognitive Systems Lab.
 lastname: Stratis
 publications: "author^=*Yorgos || author^=*Stratis Yorgos"
 teaser: >
@@ -14,7 +14,7 @@ profile:
   name: Dr. Yorgos Stratis
   align: right
   image: profile_pictures/yorgoss.jpeg
-  role: Associate Research Scientist
+  role: Former Associate Research Scientist
   email: g.stratis@northeastern.edu
   github: stratisg
   scholar: https://scholar.google.com/citations?user=Xv8ARDIAAAAJ

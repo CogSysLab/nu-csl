@@ -66,6 +66,8 @@ phd:
     year: 2025
     thesis: "Bridging the Communication Gap: Cost-Effective Brain and Body Interfaces for Assistive Communication"
     after: Intel
+    image: girvent_bruna
+    url: https://github.com/brunagt
   - name: Kyle Lockwood
     year: 2024
     thesis: Leveraging Submovements for Prediction and Trajectory Planning in Human-Robot Handover

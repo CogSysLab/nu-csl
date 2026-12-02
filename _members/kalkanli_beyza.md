@@ -3,10 +3,11 @@ layout: about
 inline: false
 group: Alumni
 group_rank: 10
+years: PhD 2026
 coadvisor: "Jennifer Dy and Stratis Ioannidis"
 team_frontpage: false
 title: Beyza Kalkanlı
-description: Profile of Beyza Kalkanlı, PhD alumna of the Cognitive Systems Lab
+description: Profile of Beyza Kalkanlı, PhD alumna (2026) of the Cognitive Systems Lab
 lastname: Kalkanlı
 publications: "author^=*Kalkanlı || author^=*Kalkanli"
 teaser: >

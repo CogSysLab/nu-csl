@@ -3,10 +3,11 @@ layout: about
 inline: false
 group: Alumni
 group_rank: 10
+years: PhD 2026
 coadvisor: "Yogesh Rathi (Brigham and Women's Hospital)"
 team_frontpage: false
 title: Ahmet Demirkaya
-description: Profile of Ahmet Demirkaya, PhD alumnus of the Cognitive Systems Lab
+description: Profile of Ahmet Demirkaya, PhD alumnus (2026) of the Cognitive Systems Lab
 lastname: Demirkaya
 publications: "author^=*Demirkaya || author^=*Ahmet Demirkaya || renamed^=*Ahmet Demirkaya"
 teaser: >

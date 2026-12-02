@@ -10,27 +10,34 @@
 phd:
   - name: Elifnur Sunger
     year: 2026
+    thesis: Retinal Image Analysis and Generative Models for Forecasting in Retinopathy of Prematurity
     coadvisor: Jennifer Dy
     now: Senior Machine Learning Engineer, Analog Devices
     image: ElifnurSunger
     profile: /members/sunger_elifnur/
   - name: Ashutosh Singh
     year: 2026
+    thesis: "Towards Structured Human Motion Learning: Representation, Dynamics, Prediction, and Generation"
     now: Research Scientist, Honda Research Institute USA
     image: ashutoshsing
     profile: /members/singh_ashutosh/
   - name: Michael Potter
     year: 2026
+    thesis: Temporal Point Processes for Health Applications
     coadvisor: Michael Everett
     now: Senior Navigation Engineer, MITRE
     image: potterm
     profile: /members/potter_michael/
   - name: Beyza Kalkanlı
+    year: 2026
+    thesis: Sample-Efficient Learning under Limited Annotation and Calibration Budgets
     coadvisor: Jennifer Dy and Stratis Ioannidis
     now: Machine Learning Software Engineer, Apple
     image: beyzak
     profile: /members/kalkanli_beyza/
   - name: Ahmet Demirkaya
+    year: 2026
+    thesis: Hybrid Neural-Physics Learning for Partially Observed Dynamical Systems
     coadvisor: Yogesh Rathi
     now: Applied Scientist, Amazon
     image: AhmetDemirkaya
